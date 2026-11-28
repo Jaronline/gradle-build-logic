@@ -7,8 +7,3 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "buildSrc"
-include(
-	"build-properties",
-	"project",
-	"report",
-)
