@@ -15,6 +15,7 @@ import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.the
 import org.gradle.testing.jacoco.plugins.JacocoPluginExtension
 import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
+import org.gradle.testing.jacoco.tasks.JacocoCoverageVerification
 import org.gradle.testing.jacoco.tasks.JacocoReport
 
 fun Project.jacocoReportTask(testTask: TaskProvider<Test>): TaskProvider<JacocoReport> {
@@ -96,6 +97,86 @@ fun Project.jacocoReportTask(
 	return tasks.register<JacocoReport>(name) {
 		group = "verification"
 		description = "Generates the $name code coverage report."
+
+		dependsOn(*testTasks)
+		executionData(testCoverageData)
+		sourceSets(sourceSets.named("main").get())
+	}
+}
+
+fun Project.jacocoCoverageVerificationTask(testTask: TaskProvider<Test>): TaskProvider<JacocoCoverageVerification> {
+	checkRequirements("jacocoCoverageVerificationTask(TaskProvider<Test>)")
+
+	val verificationName = "jacoco${testTask.name.capitalized()}CoverageVerification"
+
+	if (tasks.findByName(verificationName) != null) {
+		throw GradleException(
+			"A jacoco coverage verification task with the name $verificationName already exists!\n" +
+				"You can register a jacoco coverage verification task with a custom name by using " +
+				"jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>)",
+		)
+	}
+
+	val sourceSets = the<SourceSetContainer>()
+
+	val testCoverageData = files()
+	testTask.configure(TestCoverageDataAction(testCoverageData))
+
+	return tasks.register<JacocoCoverageVerification>(verificationName) {
+		group = "verification"
+		description = "Verifies code coverage metrics based on specified rules for the ${testTask.name} task."
+
+		dependsOn(testTask)
+		executionData(testCoverageData)
+		sourceSets(sourceSets.named("main").get())
+	}
+}
+
+fun Project.jacocoCoverageVerificationTask(
+	name: String,
+	testTasks: TaskCollection<Test>,
+): TaskProvider<JacocoCoverageVerification> {
+	checkRequirements("jacocoCoverageVerificationTask(String, TaskCollection<Test>)")
+
+	if (tasks.findByName(name) != null) {
+		throw GradleException("A jacoco coverage verification task with the name $name already exists!")
+	}
+
+	val sourceSets = the<SourceSetContainer>()
+
+	val testCoverageData = files()
+	testTasks.configureEach(TestCoverageDataAction(testCoverageData))
+
+	return tasks.register<JacocoCoverageVerification>(name) {
+		group = "verification"
+		description = "Verifies code coverage metrics based on specified rules for $name."
+
+		dependsOn(testTasks)
+		executionData(testCoverageData)
+		sourceSets(sourceSets.named("main").get())
+	}
+}
+
+fun Project.jacocoCoverageVerificationTask(
+	name: String,
+	vararg testTasks: TaskProvider<Test>,
+): TaskProvider<JacocoCoverageVerification> {
+	checkRequirements("jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>)")
+
+	if (tasks.findByName(name) != null) {
+		throw GradleException("A jacoco coverage verification task with the name $name already exists!")
+	}
+
+	val sourceSets = the<SourceSetContainer>()
+
+	val testCoverageData = files()
+	testTasks.forEach {
+		it.configure(TestCoverageDataAction(testCoverageData))
+	}
+
+	return tasks.register<JacocoCoverageVerification>(name) {
+		group = "verification"
+		description = "Verifies code coverage metrics based on specified rules for $name."
 
 		dependsOn(*testTasks)
 		executionData(testCoverageData)
