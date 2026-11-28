@@ -16,7 +16,7 @@ plugins {
 	alias(libs.plugins.jaronline.subproject.dependencies)
 	alias(libs.plugins.jaronline.readme.template)
 	alias(libs.plugins.jaronline.formatting)
-	id("dev.jaronline.report.jacoco.aggregation")
+	alias(libs.plugins.jaronline.jacoco.aggregation)
 	`kotlin-dsl`
 	alias(libs.plugins.dokka)
 	id("dev.jaronline.jar")
@@ -82,6 +82,10 @@ testing {
 			}
 		}
 	}
+}
+
+jacoco.aggregation {
+	testSuites("test", "integrationTest")
 }
 
 sourceSets {
