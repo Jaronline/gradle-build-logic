@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 - JaCoCo report aggregation plugin
 - JaCoCo report task and test suite aggregation extension methods
+- JaCoCo coverage verification task and test suite aggregation extension methods
 
 ### Changed
 
