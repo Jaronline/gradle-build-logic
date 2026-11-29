@@ -73,12 +73,12 @@ class JacocoTaskExtensionsTest {
 		}
 
 		@Test
-		fun `test jacocoReportTask(TaskProvider) with report that already exists throws GradleException`() {
+		fun `test jacocoReportTask(TaskProvider) with report that already exists throws JacocoTaskExistsException`() {
 			project.applyRequirements()
 			project.defaultJacocoReportTask()
 
 			val exception =
-				assertThrows<GradleException> {
+				assertThrows<JacocoTaskExistsException> {
 					project.jacocoReportTask(test)
 				}
 			assertEquals(
@@ -158,12 +158,12 @@ class JacocoTaskExtensionsTest {
 		}
 
 		@Test
-		fun `test jacocoReportTask(String, TaskCollection) with report that already exists throws GradleException`() {
+		fun `test jacocoReportTask(String, TaskCollection) with report that already exists throws JacocoTaskExistsException`() {
 			project.applyRequirements()
 			project.defaultJacocoReportTask()
 
 			val exception =
-				assertThrows<GradleException> {
+				assertThrows<JacocoTaskExistsException> {
 					project.jacocoReportTask("jacocoTestReport", project.tasks.withType<TestTask>())
 				}
 			assertEquals(
@@ -241,12 +241,12 @@ class JacocoTaskExtensionsTest {
 		}
 
 		@Test
-		fun `test jacocoReportTask(String, vararg TaskProvider) with report that already exists throws GradleException`() {
+		fun `test jacocoReportTask(String, vararg TaskProvider) with report that already exists throws JacocoTaskExistsException`() {
 			project.applyRequirements()
 			project.defaultJacocoReportTask()
 
 			val exception =
-				assertThrows<GradleException> {
+				assertThrows<JacocoTaskExistsException> {
 					project.jacocoReportTask("jacocoTestReport", test, integrationTest)
 				}
 			assertEquals(
@@ -331,12 +331,12 @@ class JacocoTaskExtensionsTest {
 		}
 
 		@Test
-		fun `test jacocoCoverageVerificationTask(TaskProvider) with report that already exists throws GradleException`() {
+		fun `test jacocoCoverageVerificationTask(TaskProvider) with report that already exists throws JacocoTaskExistsException`() {
 			project.applyRequirements()
 			project.defaultJacocoCoverageVerificationTask()
 
 			val exception =
-				assertThrows<GradleException> {
+				assertThrows<JacocoTaskExistsException> {
 					project.jacocoCoverageVerificationTask(test)
 				}
 			assertEquals(
@@ -416,13 +416,14 @@ class JacocoTaskExtensionsTest {
 			)
 		}
 
+		@Suppress("ktlint:standard:max-line-length")
 		@Test
-		fun `test jacocoCoverageVerificationTask(String, TaskCollection) with report that already exists throws GradleException`() {
+		fun `test jacocoCoverageVerificationTask(String, TaskCollection) with report that already exists throws JacocoTaskExistsException`() {
 			project.applyRequirements()
 			project.defaultJacocoCoverageVerificationTask()
 
 			val exception =
-				assertThrows<GradleException> {
+				assertThrows<JacocoTaskExistsException> {
 					project.jacocoCoverageVerificationTask(
 						"jacocoTestCoverageVerification",
 						project.tasks.withType<TestTask>(),
@@ -501,13 +502,14 @@ class JacocoTaskExtensionsTest {
 			)
 		}
 
+		@Suppress("ktlint:standard:max-line-length")
 		@Test
-		fun `test jacocoCoverageVerificationTask(String, vararg TaskProvider) with report that already exists throws GradleException`() {
+		fun `test jacocoCoverageVerificationTask(String, vararg TaskProvider) with report that already exists throws JacocoTaskExistsException`() {
 			project.applyRequirements()
 			project.defaultJacocoCoverageVerificationTask()
 
 			val exception =
-				assertThrows<GradleException> {
+				assertThrows<JacocoTaskExistsException> {
 					project.jacocoCoverageVerificationTask("jacocoTestCoverageVerification", test, integrationTest)
 				}
 			assertEquals(
