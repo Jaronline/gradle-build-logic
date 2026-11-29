@@ -1,13 +1,11 @@
 package dev.jaronline.gradle.reporting
 
 import dev.jaronline.internal.capitalized
-import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.api.tasks.TaskCollection
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.api.tasks.testing.Test
-import org.gradle.kotlin.dsl.findByType
 import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.the
 import org.gradle.testing.jacoco.plugins.JacocoPluginExtension
@@ -188,14 +186,5 @@ fun Project.jacocoCoverageVerificationTask(
 		dependsOn(*testTasks)
 		executionData(testCoverageData)
 		sourceSets(sourceSets.named("main").get())
-	}
-}
-
-private fun Project.checkRequirements(method: String) {
-	if (!pluginManager.hasPlugin("jacoco")) {
-		throw GradleException("$method can only be used with the jacoco plugin enabled!")
-	}
-	if (extensions.findByType<SourceSetContainer>() == null) {
-		throw GradleException("$method can only be used with the sourceSets extension!")
 	}
 }
