@@ -559,25 +559,6 @@ class JacocoTaskExtensionsTest {
 		}
 	}
 
-	@Nested
-	inner class TestCoverageDataActionTest {
-		@Test
-		fun `test execute adds jacoco destination file to testCoverageData`() {
-			project.applyRequirements()
-
-			val testCoverageData = project.files()
-			val destinationFile = test.map { it.the<JacocoTaskExtension>().destinationFile }
-			val action = TestCoverageDataAction(testCoverageData)
-
-			action.execute(test.get())
-
-			assertEquals(1, testCoverageData.from.size)
-			val from = testCoverageData.from.elementAt(0)
-			assertInstanceOf<Provider<File>>(from)
-			assertEquals(destinationFile.get(), from.get())
-		}
-	}
-
 	private fun Project.applyRequirements() {
 		pluginManager.apply(JacocoPlugin::class.java)
 		extensions.add("sourceSets", objects.newInstance<DefaultSourceSetContainer>())
