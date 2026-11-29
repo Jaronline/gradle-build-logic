@@ -1,3 +1,4 @@
+import com.diffplug.gradle.spotless.KotlinExtension
 import dev.jaronline.gradle.formatting.baseJaronlineRules
 import dev.jaronline.gradle.kotlin.kotlin
 import dev.jaronline.gradle.project.blameJared
@@ -174,6 +175,17 @@ spotless {
 	kotlin {
 		target("*/src/*/kotlin/dev/jaronline/**/*.kt")
 		baseJaronlineRules()
+		forbidRegex("illegalKotlinInternalImport", """^\s*import\s+kotlin\.internal""", "Illegal import 'kotlin.internal'")
+		forbidRegex("illegalGradleInternalImport", """^\s*import\s+org\.gradle\.internal""", "Illegal import 'org.gradle.internal'")
+	}
+
+	format("kotlinMain", KotlinExtension::class.java) {
+		target("*/src/main/kotlin/dev/jaronline/**/*.kt")
+		forbidRegex(
+			"illegalGradleApiInternalImport",
+			"""^\s*import\s+org\.gradle\.api\.internal""",
+			"Illegal import 'org.gradle.api.internal'",
+		)
 	}
 }
 
