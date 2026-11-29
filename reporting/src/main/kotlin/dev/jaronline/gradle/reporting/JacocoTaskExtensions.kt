@@ -1,5 +1,6 @@
 package dev.jaronline.gradle.reporting
 
+import dev.jaronline.internal.capitalized
 import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.tasks.SourceSetContainer
@@ -12,7 +13,6 @@ import org.gradle.kotlin.dsl.the
 import org.gradle.testing.jacoco.plugins.JacocoPluginExtension
 import org.gradle.testing.jacoco.tasks.JacocoCoverageVerification
 import org.gradle.testing.jacoco.tasks.JacocoReport
-import java.util.Locale.getDefault
 
 fun Project.jacocoReportTask(testTask: TaskProvider<Test>): TaskProvider<JacocoReport> {
 	checkRequirements("jacocoReportTask(TaskProvider<Test>)")
@@ -188,5 +188,3 @@ private fun Project.checkRequirements(method: String) {
 		throw GradleException("$method can only be used with the sourceSets extension!")
 	}
 }
-
-private fun String.capitalized(): String = replaceFirstChar { if (it.isLowerCase()) it.titlecase(getDefault()) else it.toString() }
