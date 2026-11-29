@@ -184,15 +184,6 @@ fun Project.jacocoCoverageVerificationTask(
 	}
 }
 
-internal class TestCoverageDataAction(
-	private val testCoverageData: ConfigurableFileCollection,
-) : Action<Test> {
-	override fun execute(task: Test) {
-		val jacocoExt = task.extensions.getByType<JacocoTaskExtension>()
-		testCoverageData.from(task.project.provider { jacocoExt.destinationFile })
-	}
-}
-
 private fun Project.checkRequirements(method: String) {
 	if (!pluginManager.hasPlugin("jacoco")) {
 		throw GradleException("$method can only be used with the jacoco plugin enabled!")
