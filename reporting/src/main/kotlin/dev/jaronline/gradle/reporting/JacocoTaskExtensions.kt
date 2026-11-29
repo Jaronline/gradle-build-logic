@@ -20,11 +20,10 @@ fun Project.jacocoReportTask(testTask: TaskProvider<Test>): TaskProvider<JacocoR
 	val reportName = "jacoco${testTask.name.capitalized()}Report"
 
 	if (tasks.findByName(reportName) != null) {
-		throw GradleException(
-			"""
-			A jacoco report task with the name $reportName already exists!
-			You can register a jacoco report task with a custom name by using jacocoReportTask(String, vararg TaskProvider<Test>)
-			""".trimIndent(),
+		throw JacocoTaskExistsException(
+			"report",
+			reportName,
+			"jacocoReportTask(String, vararg TaskProvider<Test>)",
 		)
 	}
 
@@ -55,7 +54,10 @@ fun Project.jacocoReportTask(
 	checkRequirements("jacocoReportTask(String, TaskCollection<Test>)")
 
 	if (tasks.findByName(name) != null) {
-		throw GradleException("A jacoco report task with the name $name already exists!")
+		throw JacocoTaskExistsException(
+			"report",
+			name,
+		)
 	}
 
 	val sourceSets = the<SourceSetContainer>()
@@ -80,7 +82,10 @@ fun Project.jacocoReportTask(
 	checkRequirements("jacocoReportTask(String, vararg TaskProvider<Test>)")
 
 	if (tasks.findByName(name) != null) {
-		throw GradleException("A jacoco report task with the name $name already exists!")
+		throw JacocoTaskExistsException(
+			"report",
+			name,
+		)
 	}
 
 	val sourceSets = the<SourceSetContainer>()
@@ -106,10 +111,10 @@ fun Project.jacocoCoverageVerificationTask(testTask: TaskProvider<Test>): TaskPr
 	val verificationName = "jacoco${testTask.name.capitalized()}CoverageVerification"
 
 	if (tasks.findByName(verificationName) != null) {
-		throw GradleException(
-			"A jacoco coverage verification task with the name $verificationName already exists!\n" +
-				"You can register a jacoco coverage verification task with a custom name by using " +
-				"jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>)",
+		throw JacocoTaskExistsException(
+			"coverage verification",
+			verificationName,
+			"jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>)",
 		)
 	}
 
@@ -135,7 +140,10 @@ fun Project.jacocoCoverageVerificationTask(
 	checkRequirements("jacocoCoverageVerificationTask(String, TaskCollection<Test>)")
 
 	if (tasks.findByName(name) != null) {
-		throw GradleException("A jacoco coverage verification task with the name $name already exists!")
+		throw JacocoTaskExistsException(
+			"coverage verification",
+			name,
+		)
 	}
 
 	val sourceSets = the<SourceSetContainer>()
@@ -160,7 +168,10 @@ fun Project.jacocoCoverageVerificationTask(
 	checkRequirements("jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>)")
 
 	if (tasks.findByName(name) != null) {
-		throw GradleException("A jacoco coverage verification task with the name $name already exists!")
+		throw JacocoTaskExistsException(
+			"coverage verification",
+			name,
+		)
 	}
 
 	val sourceSets = the<SourceSetContainer>()
