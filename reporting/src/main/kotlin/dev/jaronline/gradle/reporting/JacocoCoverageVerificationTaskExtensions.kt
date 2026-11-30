@@ -15,10 +15,34 @@ fun Project.jacocoCoverageVerificationTask(testTask: TaskProvider<Test>): TaskPr
 	checkCoverageVerificationTaskExists(
 		verificationName,
 		"jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>)",
+		"jacocoCoverageVerificationTask(String, vararg Test)",
 	)
 
 	val testCoverageData = files()
 	testTask.configure(TestCoverageDataAction(testCoverageData))
+
+	return registerJacocoTask(
+		verificationName,
+		testCoverageData,
+		testTask,
+	) {
+		description = "Verifies code coverage metrics based on specified rules for the ${testTask.name} task."
+	}
+}
+
+fun Project.jacocoCoverageVerificationTask(testTask: Test): TaskProvider<JacocoCoverageVerification> {
+	checkRequirements("jacocoCoverageVerificationTask(Test)")
+
+	val verificationName = "jacoco${testTask.name.capitalized()}CoverageVerification"
+
+	checkCoverageVerificationTaskExists(
+		verificationName,
+		"jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>)",
+		"jacocoCoverageVerificationTask(String, vararg Test)",
+	)
+
+	val testCoverageData = files()
+	TestCoverageDataAction(testCoverageData).execute(testTask)
 
 	return registerJacocoTask(
 		verificationName,
@@ -58,6 +82,27 @@ fun Project.jacocoCoverageVerificationTask(
 	val testCoverageData = files()
 	testTasks.forEach {
 		it.configure(TestCoverageDataAction(testCoverageData))
+	}
+
+	return registerJacocoTask(
+		name,
+		testCoverageData,
+		*testTasks,
+	) {
+		description = "Verifies code coverage metrics based on specified rules for $name."
+	}
+}
+
+fun Project.jacocoCoverageVerificationTask(
+	name: String,
+	vararg testTasks: Test,
+): TaskProvider<JacocoCoverageVerification> {
+	checkRequirements("jacocoCoverageVerificationTask(String, vararg Test)")
+	checkCoverageVerificationTaskExists(name)
+
+	val testCoverageData = files()
+	testTasks.forEach {
+		TestCoverageDataAction(testCoverageData).execute(it)
 	}
 
 	return registerJacocoTask(
