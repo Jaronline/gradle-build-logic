@@ -14,12 +14,10 @@ fun Project.jacocoReportTask(testTask: TaskProvider<Test>): TaskProvider<JacocoR
 
 	val reportName = "jacoco${testTask.name.capitalized()}Report"
 
-	if (tasks.findByName(reportName) != null) {
-		throw JacocoTaskExistsException.report(
-			reportName,
-			"jacocoReportTask(String, vararg TaskProvider<Test>)",
-		)
-	}
+	checkReportTaskExists(
+		reportName,
+		"jacocoReportTask(String, vararg TaskProvider<Test>)",
+	)
 
 	val jacoco = the<JacocoPluginExtension>()
 
@@ -44,10 +42,7 @@ fun Project.jacocoReportTask(
 	testTasks: TaskCollection<Test>,
 ): TaskProvider<JacocoReport> {
 	checkRequirements("jacocoReportTask(String, TaskCollection<Test>)")
-
-	if (tasks.findByName(name) != null) {
-		throw JacocoTaskExistsException.report(name)
-	}
+	checkReportTaskExists(name)
 
 	val testCoverageData = files()
 	testTasks.configureEach(TestCoverageDataAction(testCoverageData))
@@ -66,10 +61,7 @@ fun Project.jacocoReportTask(
 	vararg testTasks: TaskProvider<Test>,
 ): TaskProvider<JacocoReport> {
 	checkRequirements("jacocoReportTask(String, vararg TaskProvider<Test>)")
-
-	if (tasks.findByName(name) != null) {
-		throw JacocoTaskExistsException.report(name)
-	}
+	checkReportTaskExists(name)
 
 	val testCoverageData = files()
 	testTasks.forEach {
@@ -82,5 +74,14 @@ fun Project.jacocoReportTask(
 		*testTasks,
 	) {
 		description = "Generates the $name code coverage report."
+	}
+}
+
+private fun Project.checkReportTaskExists(
+	taskName: String,
+	vararg alternatives: String,
+) {
+	if (tasks.findByName(taskName) != null) {
+		throw JacocoTaskExistsException.report(taskName, *alternatives)
 	}
 }
