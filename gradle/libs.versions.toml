@@ -1,5 +1,5 @@
 [versions]
-build-logic = "0.13.0"
+build-logic = "0.14.0"
 
 # Common
 java = "25"
