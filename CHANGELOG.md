@@ -8,12 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Added
 
-- JaCoCo report task and test suite aggregation extension methods for test tasks without provider
-- JaCoCo coverage verification task and test suite aggregation extension methods for test tasks without provider
-
 ### Changed
-
-- Throw custom exception class (`JacocoTaskExistsException`) instead of `GradleException` when JaCoCo report and coverage verification tasks already exists
 
 ### Deprecated
 
@@ -22,6 +17,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 ### Fixed
 
 ### Security
+
+## [0.14.0] - 2026-11-30
+
+### Added
+
+- JaCoCo report task and test suite aggregation extension methods for test tasks without provider
+- JaCoCo coverage verification task and test suite aggregation extension methods for test tasks without provider
+
+### Changed
+
+- Throw custom exception class (`JacocoTaskExistsException`) instead of `GradleException` when JaCoCo report and coverage verification tasks already exists
 
 ## [0.13.0] - 2026-11-28
 
@@ -144,7 +150,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Kotlin project plugin
 - Base plugin for shared properties and extensions
 
-[Unreleased]: https://github.com/Jaronline/gradle-build-logic/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/Jaronline/gradle-build-logic/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.10.0...v0.11.0
