@@ -15,4 +15,16 @@ class JacocoTaskExistsException(
 				prefix = "\nYou can register a jacoco $taskType task with a custom name by using ",
 			)
 		}",
-	)
+	) {
+	companion object {
+		fun report(
+			taskName: String,
+			vararg alternatives: String,
+		): JacocoTaskExistsException = JacocoTaskExistsException("report", taskName, *alternatives)
+
+		fun coverageVerification(
+			taskName: String,
+			vararg alternatives: String,
+		): JacocoTaskExistsException = JacocoTaskExistsException("coverage verification", taskName, *alternatives)
+	}
+}
