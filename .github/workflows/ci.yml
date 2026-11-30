@@ -79,7 +79,7 @@ jobs:
       - name: Generate coverage report
         run: ./gradlew :testCodeCoverageReport
       - name: Cache SonarQube packages
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: ~/.sonar/cache
           key: ${{ runner.os }}-sonar
