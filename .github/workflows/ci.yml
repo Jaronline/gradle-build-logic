@@ -11,9 +11,15 @@ env:
   JAVA_DISTRIBUTION: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
   JAVA_VERSION: ${{ vars.JAVA_VERSION || 25 }}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  assemble:
+    name: Assemble
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -24,12 +30,13 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.1
-      - name: Build
-        run: ./gradlew build -x check test
+      - name: Assemble
+        run: ./gradlew assemble
 
   check:
     name: Check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -48,13 +55,12 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
-    env:
-      ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
-      ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
-      ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY_CONTENTS }}
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - name: Setup Java
         uses: actions/setup-java@v6.3.0
         with:
@@ -64,8 +70,24 @@ jobs:
         uses: gradle/actions/setup-gradle@v6.4.1
       - name: Smoke Test
         run: ./gradlew smokeTest
+        env:
+          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY_CONTENTS }}
       - name: Test
         run: ./gradlew test
+      - name: Generate coverage report
+        run: ./gradlew :testCodeCoverageReport
+      - name: Cache SonarQube packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+      - name: Analyze
+        run: ./gradlew sonar -Dsonar.coverage.jacoco.xmlReportPaths=build/reports/jacoco/testCodeCoverageReport/testCodeCoverageReport.xml
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   verify-lockfile:
     name: Verify GitHub lockfile
@@ -76,7 +98,7 @@ jobs:
   summary:
     name: CI Summary
     needs:
-      - build
+      - assemble
       - check
       - test
       - verify-lockfile
