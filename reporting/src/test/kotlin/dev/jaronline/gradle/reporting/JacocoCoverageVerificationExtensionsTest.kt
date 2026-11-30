@@ -58,6 +58,18 @@ class JacocoCoverageVerificationExtensionsTest : AbstractJacocoTaskExtensionsTes
 	}
 
 	@Test
+	fun `test jacocoCoverageVerificationTask(Test) without existing verification registers verification correctly`() {
+		val verificationTask = project.jacocoCoverageVerificationTask(test.get()).get()
+		assertBaseJacocoTaskWithoutExistingTaskRegistersCorrectly(
+			verificationTask,
+			"Verifies code coverage metrics based on specified rules for the ${test.name} task.",
+		) { dependsOn ->
+			assertEquals(1, dependsOn.size)
+			assertEquals(test.get(), dependsOn.elementAt(0))
+		}
+	}
+
+	@Test
 	fun `test jacocoCoverageVerificationTask(String, TaskCollection) without existing verification registers verification correctly`() {
 		val testTasks = project.tasks.withType<TestTask>()
 		val verificationTask = project.jacocoCoverageVerificationTask("jacocoTestCoverageVerification", testTasks).get()
@@ -87,17 +99,38 @@ class JacocoCoverageVerificationExtensionsTest : AbstractJacocoTaskExtensionsTes
 		}
 	}
 
+	@RepeatedTest(5, failureThreshold = 1)
+	fun `test jacocoCoverageVerificationTask(String, vararg Test) without existing verification registers verification correctly`() {
+		val verificationTask =
+			project.jacocoCoverageVerificationTask("jacocoTestCoverageVerification", test.get(), integrationTest.get()).get()
+
+		assertBaseJacocoTaskWithoutExistingTaskRegistersCorrectly(
+			verificationTask,
+			"Verifies code coverage metrics based on specified rules for jacocoTestCoverageVerification.",
+		) { dependsOn ->
+			assertEquals(2, dependsOn.size)
+			assertTrue(dependsOn.contains(test.get()))
+			assertTrue(dependsOn.contains(integrationTest.get()))
+		}
+	}
+
 	companion object {
 		@JvmStatic
 		fun duplicateTaskCases(): Stream<Arguments> =
 			Stream.of(
 				Arguments.of(
 					"jacocoCoverageVerificationTask(TaskProvider<Test>)",
-					"""
-					A jacoco coverage verification task with the name jacocoTestCoverageVerification already exists!
-					You can register a jacoco coverage verification task with a custom name by using jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>)
-					""".trimIndent(),
+					"A jacoco coverage verification task with the name jacocoTestCoverageVerification already exists!\n" +
+						"You can register a jacoco coverage verification task with a custom name by using " +
+						"jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>) or jacocoCoverageVerificationTask(String, vararg Test)",
 					{ project: Project -> project.jacocoCoverageVerificationTask(project.tasks.named<TestTask>("test")) },
+				),
+				Arguments.of(
+					"jacocoCoverageVerificationTask(Test)",
+					"A jacoco coverage verification task with the name jacocoTestCoverageVerification already exists!\n" +
+						"You can register a jacoco coverage verification task with a custom name by using " +
+						"jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>) or jacocoCoverageVerificationTask(String, vararg Test)",
+					{ project: Project -> project.jacocoCoverageVerificationTask(project.tasks.named<TestTask>("test").get()) },
 				),
 				Arguments.of(
 					"jacocoCoverageVerificationTask(String, TaskCollection<Test>)",
@@ -117,6 +150,17 @@ class JacocoCoverageVerificationExtensionsTest : AbstractJacocoTaskExtensionsTes
 							"jacocoTestCoverageVerification",
 							project.tasks.named<TestTask>("test"),
 							project.tasks.named<TestTask>("integrationTest"),
+						)
+					},
+				),
+				Arguments.of(
+					"jacocoCoverageVerificationTask(String, vararg Test)",
+					"A jacoco coverage verification task with the name jacocoTestCoverageVerification already exists!",
+					{ project: Project ->
+						project.jacocoCoverageVerificationTask(
+							"jacocoTestCoverageVerification",
+							project.tasks.named<TestTask>("test").get(),
+							project.tasks.named<TestTask>("integrationTest").get(),
 						)
 					},
 				),
@@ -130,6 +174,10 @@ class JacocoCoverageVerificationExtensionsTest : AbstractJacocoTaskExtensionsTes
 					{ project: Project -> project.jacocoCoverageVerificationTask(project.tasks.named<TestTask>("test")) },
 				),
 				Arguments.of(
+					"jacocoCoverageVerificationTask(Test)",
+					{ project: Project -> project.jacocoCoverageVerificationTask(project.tasks.named<TestTask>("test").get()) },
+				),
+				Arguments.of(
 					"jacocoCoverageVerificationTask(String, TaskCollection<Test>)",
 					{ project: Project ->
 						project.jacocoCoverageVerificationTask(
@@ -145,6 +193,16 @@ class JacocoCoverageVerificationExtensionsTest : AbstractJacocoTaskExtensionsTes
 							"jacocoTestCoverageVerification",
 							project.tasks.named<TestTask>("test"),
 							project.tasks.named<TestTask>("integrationTest"),
+						)
+					},
+				),
+				Arguments.of(
+					"jacocoCoverageVerificationTask(String, vararg Test)",
+					{ project: Project ->
+						project.jacocoCoverageVerificationTask(
+							"jacocoTestCoverageVerification",
+							project.tasks.named<TestTask>("test").get(),
+							project.tasks.named<TestTask>("integrationTest").get(),
 						)
 					},
 				),

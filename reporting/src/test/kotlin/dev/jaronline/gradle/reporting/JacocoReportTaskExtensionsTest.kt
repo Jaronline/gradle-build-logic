@@ -62,6 +62,20 @@ class JacocoReportTaskExtensionsTest : AbstractJacocoTaskExtensionsTest() {
 	}
 
 	@Test
+	fun `test jacocoReportTask(Test) without existing report registers report correctly`() {
+		val reportTask = project.jacocoReportTask(test.get()).get()
+
+		assertReportTaskWithoutExistingReportRegistersCorrectly(
+			reportTask,
+			"Generates code coverage report for the test task.",
+			"test",
+		) { dependsOn ->
+			assertEquals(1, dependsOn.size)
+			assertEquals(test.get(), dependsOn.elementAt(0))
+		}
+	}
+
+	@Test
 	fun `test jacocoReportTask(String, TaskCollection) without existing report registers report correctly`() {
 		val testTasks = project.tasks.withType<TestTask>()
 		val reportTask = project.jacocoReportTask("jacocoTestReport", testTasks).get()
@@ -88,6 +102,21 @@ class JacocoReportTaskExtensionsTest : AbstractJacocoTaskExtensionsTest() {
 			assertEquals(2, dependsOn.size)
 			assertTrue(reportTask.dependsOn.contains(test))
 			assertTrue(reportTask.dependsOn.contains(integrationTest))
+		}
+	}
+
+	@RepeatedTest(5, failureThreshold = 1)
+	fun `test jacocoReportTask(String, vararg Test) without existing report registers report correctly`() {
+		val reportTask = project.jacocoReportTask("jacocoTestReport", test.get(), integrationTest.get()).get()
+
+		assertReportTaskWithoutExistingReportRegistersCorrectly(
+			reportTask,
+			"Generates the jacocoTestReport code coverage report.",
+			"jacocoTestReport",
+		) { dependsOn ->
+			assertEquals(2, dependsOn.size)
+			assertTrue(reportTask.dependsOn.contains(test.get()))
+			assertTrue(reportTask.dependsOn.contains(integrationTest.get()))
 		}
 	}
 
@@ -119,11 +148,17 @@ class JacocoReportTaskExtensionsTest : AbstractJacocoTaskExtensionsTest() {
 			Stream.of(
 				Arguments.of(
 					"jacocoReportTask(TaskProvider<Test>)",
-					"""
-					A jacoco report task with the name jacocoTestReport already exists!
-					You can register a jacoco report task with a custom name by using jacocoReportTask(String, vararg TaskProvider<Test>)
-					""".trimIndent(),
+					"A jacoco report task with the name jacocoTestReport already exists!\n" +
+						"You can register a jacoco report task with a custom name by using " +
+						"jacocoReportTask(String, vararg TaskProvider<Test>) or jacocoReportTask(String, vararg Test)",
 					{ project: Project -> project.jacocoReportTask(project.tasks.named<TestTask>("test")) },
+				),
+				Arguments.of(
+					"jacocoReportTask(Test)",
+					"A jacoco report task with the name jacocoTestReport already exists!\n" +
+						"You can register a jacoco report task with a custom name by using " +
+						"jacocoReportTask(String, vararg TaskProvider<Test>) or jacocoReportTask(String, vararg Test)",
+					{ project: Project -> project.jacocoReportTask(project.tasks.named<TestTask>("test").get()) },
 				),
 				Arguments.of(
 					"jacocoReportTask(String, TaskCollection<Test>)",
@@ -143,6 +178,17 @@ class JacocoReportTaskExtensionsTest : AbstractJacocoTaskExtensionsTest() {
 						)
 					},
 				),
+				Arguments.of(
+					"jacocoReportTask(String, vararg Test)",
+					"A jacoco report task with the name jacocoTestReport already exists!",
+					{ project: Project ->
+						project.jacocoReportTask(
+							"jacocoTestReport",
+							project.tasks.named<TestTask>("test").get(),
+							project.tasks.named<TestTask>("integrationTest").get(),
+						)
+					},
+				),
 			)
 
 		@JvmStatic
@@ -151,6 +197,10 @@ class JacocoReportTaskExtensionsTest : AbstractJacocoTaskExtensionsTest() {
 				Arguments.of(
 					"jacocoReportTask(TaskProvider<Test>)",
 					{ project: Project -> project.jacocoReportTask(project.tasks.named<TestTask>("test")) },
+				),
+				Arguments.of(
+					"jacocoReportTask(Test)",
+					{ project: Project -> project.jacocoReportTask(project.tasks.named<TestTask>("test").get()) },
 				),
 				Arguments.of(
 					"jacocoReportTask(String, TaskCollection<Test>)",
@@ -165,6 +215,16 @@ class JacocoReportTaskExtensionsTest : AbstractJacocoTaskExtensionsTest() {
 							"jacocoTestReport",
 							project.tasks.named<TestTask>("test"),
 							project.tasks.named<TestTask>("integrationTest"),
+						)
+					},
+				),
+				Arguments.of(
+					"jacocoReportTask(String, vararg Test)",
+					{ project: Project ->
+						project.jacocoReportTask(
+							"jacocoTestReport",
+							project.tasks.named<TestTask>("test").get(),
+							project.tasks.named<TestTask>("integrationTest").get(),
 						)
 					},
 				),

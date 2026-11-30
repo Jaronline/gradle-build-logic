@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Added
 
+- JaCoCo report task and test suite aggregation extension methods for test tasks without provider
+- JaCoCo coverage verification task and test suite aggregation extension methods for test tasks without provider
+
 ### Changed
 
 - Throw custom exception class (`JacocoTaskExistsException`) instead of `GradleException` when JaCoCo report and coverage verification tasks already exists

@@ -17,12 +17,42 @@ fun Project.jacocoReportTask(testTask: TaskProvider<Test>): TaskProvider<JacocoR
 	checkReportTaskExists(
 		reportName,
 		"jacocoReportTask(String, vararg TaskProvider<Test>)",
+		"jacocoReportTask(String, vararg Test)",
 	)
 
 	val jacoco = the<JacocoPluginExtension>()
 
 	val testCoverageData = files()
 	testTask.configure(TestCoverageDataAction(testCoverageData))
+
+	return registerJacocoTask(
+		reportName,
+		testCoverageData,
+		testTask,
+	) {
+		description = "Generates code coverage report for the ${testTask.name} task."
+
+		reports {
+			html.outputLocation.set(file("${jacoco.reportsDirectory.get()}/${testTask.name}/html"))
+		}
+	}
+}
+
+fun Project.jacocoReportTask(testTask: Test): TaskProvider<JacocoReport> {
+	checkRequirements("jacocoReportTask(Test)")
+
+	val reportName = "jacoco${testTask.name.capitalized()}Report"
+
+	checkReportTaskExists(
+		reportName,
+		"jacocoReportTask(String, vararg TaskProvider<Test>)",
+		"jacocoReportTask(String, vararg Test)",
+	)
+
+	val jacoco = the<JacocoPluginExtension>()
+
+	val testCoverageData = files()
+	TestCoverageDataAction(testCoverageData).execute(testTask)
 
 	return registerJacocoTask(
 		reportName,
@@ -66,6 +96,27 @@ fun Project.jacocoReportTask(
 	val testCoverageData = files()
 	testTasks.forEach {
 		it.configure(TestCoverageDataAction(testCoverageData))
+	}
+
+	return registerJacocoTask(
+		name,
+		testCoverageData,
+		*testTasks,
+	) {
+		description = "Generates the $name code coverage report."
+	}
+}
+
+fun Project.jacocoReportTask(
+	name: String,
+	vararg testTasks: Test,
+): TaskProvider<JacocoReport> {
+	checkRequirements("jacocoReportTask(String, vararg Test)")
+	checkReportTaskExists(name)
+
+	val testCoverageData = files()
+	testTasks.forEach {
+		TestCoverageDataAction(testCoverageData).execute(it)
 	}
 
 	return registerJacocoTask(
