@@ -13,8 +13,7 @@ fun Project.jacocoCoverageVerificationTask(testTask: TaskProvider<Test>): TaskPr
 	val verificationName = "jacoco${testTask.name.capitalized()}CoverageVerification"
 
 	if (tasks.findByName(verificationName) != null) {
-		throw JacocoTaskExistsException(
-			"coverage verification",
+		throw JacocoTaskExistsException.coverageVerification(
 			verificationName,
 			"jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>)",
 		)
@@ -39,10 +38,7 @@ fun Project.jacocoCoverageVerificationTask(
 	checkRequirements("jacocoCoverageVerificationTask(String, TaskCollection<Test>)")
 
 	if (tasks.findByName(name) != null) {
-		throw JacocoTaskExistsException(
-			"coverage verification",
-			name,
-		)
+		throw JacocoTaskExistsException.coverageVerification(name)
 	}
 
 	val testCoverageData = files()
@@ -64,10 +60,7 @@ fun Project.jacocoCoverageVerificationTask(
 	checkRequirements("jacocoCoverageVerificationTask(String, vararg TaskProvider<Test>)")
 
 	if (tasks.findByName(name) != null) {
-		throw JacocoTaskExistsException(
-			"coverage verification",
-			name,
-		)
+		throw JacocoTaskExistsException.coverageVerification(name)
 	}
 
 	val testCoverageData = files()

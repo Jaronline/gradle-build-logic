@@ -15,8 +15,7 @@ fun Project.jacocoReportTask(testTask: TaskProvider<Test>): TaskProvider<JacocoR
 	val reportName = "jacoco${testTask.name.capitalized()}Report"
 
 	if (tasks.findByName(reportName) != null) {
-		throw JacocoTaskExistsException(
-			"report",
+		throw JacocoTaskExistsException.report(
 			reportName,
 			"jacocoReportTask(String, vararg TaskProvider<Test>)",
 		)
@@ -47,10 +46,7 @@ fun Project.jacocoReportTask(
 	checkRequirements("jacocoReportTask(String, TaskCollection<Test>)")
 
 	if (tasks.findByName(name) != null) {
-		throw JacocoTaskExistsException(
-			"report",
-			name,
-		)
+		throw JacocoTaskExistsException.report(name)
 	}
 
 	val testCoverageData = files()
@@ -72,10 +68,7 @@ fun Project.jacocoReportTask(
 	checkRequirements("jacocoReportTask(String, vararg TaskProvider<Test>)")
 
 	if (tasks.findByName(name) != null) {
-		throw JacocoTaskExistsException(
-			"report",
-			name,
-		)
+		throw JacocoTaskExistsException.report(name)
 	}
 
 	val testCoverageData = files()
