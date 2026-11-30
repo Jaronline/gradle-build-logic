@@ -2,12 +2,9 @@ package dev.jaronline.gradle.reporting
 
 import dev.jaronline.internal.capitalized
 import org.gradle.api.Project
-import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.api.tasks.TaskCollection
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.api.tasks.testing.Test
-import org.gradle.kotlin.dsl.register
-import org.gradle.kotlin.dsl.the
 import org.gradle.testing.jacoco.tasks.JacocoCoverageVerification
 
 fun Project.jacocoCoverageVerificationTask(testTask: TaskProvider<Test>): TaskProvider<JacocoCoverageVerification> {
@@ -23,18 +20,15 @@ fun Project.jacocoCoverageVerificationTask(testTask: TaskProvider<Test>): TaskPr
 		)
 	}
 
-	val sourceSets = the<SourceSetContainer>()
-
 	val testCoverageData = files()
 	testTask.configure(TestCoverageDataAction(testCoverageData))
 
-	return tasks.register<JacocoCoverageVerification>(verificationName) {
-		group = "verification"
+	return registerJacocoTask(
+		verificationName,
+		testCoverageData,
+		testTask,
+	) {
 		description = "Verifies code coverage metrics based on specified rules for the ${testTask.name} task."
-
-		dependsOn(testTask)
-		executionData(testCoverageData)
-		sourceSets(sourceSets.named("main").get())
 	}
 }
 
@@ -51,18 +45,15 @@ fun Project.jacocoCoverageVerificationTask(
 		)
 	}
 
-	val sourceSets = the<SourceSetContainer>()
-
 	val testCoverageData = files()
 	testTasks.configureEach(TestCoverageDataAction(testCoverageData))
 
-	return tasks.register<JacocoCoverageVerification>(name) {
-		group = "verification"
+	return registerJacocoTask(
+		name,
+		testCoverageData,
+		testTasks,
+	) {
 		description = "Verifies code coverage metrics based on specified rules for $name."
-
-		dependsOn(testTasks)
-		executionData(testCoverageData)
-		sourceSets(sourceSets.named("main").get())
 	}
 }
 
@@ -79,19 +70,16 @@ fun Project.jacocoCoverageVerificationTask(
 		)
 	}
 
-	val sourceSets = the<SourceSetContainer>()
-
 	val testCoverageData = files()
 	testTasks.forEach {
 		it.configure(TestCoverageDataAction(testCoverageData))
 	}
 
-	return tasks.register<JacocoCoverageVerification>(name) {
-		group = "verification"
+	return registerJacocoTask(
+		name,
+		testCoverageData,
+		*testTasks,
+	) {
 		description = "Verifies code coverage metrics based on specified rules for $name."
-
-		dependsOn(*testTasks)
-		executionData(testCoverageData)
-		sourceSets(sourceSets.named("main").get())
 	}
 }

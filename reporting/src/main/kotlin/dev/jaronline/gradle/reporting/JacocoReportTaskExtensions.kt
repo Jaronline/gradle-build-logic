@@ -2,11 +2,9 @@ package dev.jaronline.gradle.reporting
 
 import dev.jaronline.internal.capitalized
 import org.gradle.api.Project
-import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.api.tasks.TaskCollection
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.api.tasks.testing.Test
-import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.the
 import org.gradle.testing.jacoco.plugins.JacocoPluginExtension
 import org.gradle.testing.jacoco.tasks.JacocoReport
@@ -25,18 +23,16 @@ fun Project.jacocoReportTask(testTask: TaskProvider<Test>): TaskProvider<JacocoR
 	}
 
 	val jacoco = the<JacocoPluginExtension>()
-	val sourceSets = the<SourceSetContainer>()
 
 	val testCoverageData = files()
 	testTask.configure(TestCoverageDataAction(testCoverageData))
 
-	return tasks.register<JacocoReport>(reportName) {
-		group = "verification"
+	return registerJacocoTask(
+		reportName,
+		testCoverageData,
+		testTask,
+	) {
 		description = "Generates code coverage report for the ${testTask.name} task."
-
-		dependsOn(testTask)
-		executionData(testCoverageData)
-		sourceSets(sourceSets.named("main").get())
 
 		reports {
 			html.outputLocation.set(file("${jacoco.reportsDirectory.get()}/${testTask.name}/html"))
@@ -57,18 +53,15 @@ fun Project.jacocoReportTask(
 		)
 	}
 
-	val sourceSets = the<SourceSetContainer>()
-
 	val testCoverageData = files()
 	testTasks.configureEach(TestCoverageDataAction(testCoverageData))
 
-	return tasks.register<JacocoReport>(name) {
-		group = "verification"
+	return registerJacocoTask(
+		name,
+		testCoverageData,
+		testTasks,
+	) {
 		description = "Generates the $name code coverage report."
-
-		dependsOn(testTasks)
-		executionData(testCoverageData)
-		sourceSets(sourceSets.named("main").get())
 	}
 }
 
@@ -85,19 +78,16 @@ fun Project.jacocoReportTask(
 		)
 	}
 
-	val sourceSets = the<SourceSetContainer>()
-
 	val testCoverageData = files()
 	testTasks.forEach {
 		it.configure(TestCoverageDataAction(testCoverageData))
 	}
 
-	return tasks.register<JacocoReport>(name) {
-		group = "verification"
+	return registerJacocoTask(
+		name,
+		testCoverageData,
+		*testTasks,
+	) {
 		description = "Generates the $name code coverage report."
-
-		dependsOn(*testTasks)
-		executionData(testCoverageData)
-		sourceSets(sourceSets.named("main").get())
 	}
 }
