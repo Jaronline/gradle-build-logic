@@ -7,6 +7,7 @@ import dev.jaronline.gradle.project.jaronline
 import dev.jaronline.gradle.publish.gitScm
 import dev.jaronline.gradle.publish.jaronlineDeveloper
 import dev.jaronline.gradle.publish.mitLicense
+import dev.jaronline.gradle.reporting.jacocoReportTask
 import dev.jaronline.gradle.test.defaultTestLogging
 import dev.jaronline.gradle.test.junitJupiter
 import dev.jaronline.gradle.test.junitPlatform
@@ -332,6 +333,20 @@ allprojects {
 
 tasks.named<Test>("smokeTest") {
 	systemProperty("pluginIds", gradlePlugin.plugins.joinToString(File.pathSeparator) { it.id })
+}
+
+jacocoReportTask(
+	"codeCoverageReport",
+	*subprojects
+		.flatMap { project ->
+			project.tasks.withType<Test>().named { it in listOf("test", "integrationTest") }
+		}.toTypedArray(),
+).configure {
+	sourceSets(*subprojects.map { project -> project.sourceSets.main.get() }.toTypedArray())
+
+	reports {
+		xml.required = true
+	}
 }
 
 readmeTemplate {
