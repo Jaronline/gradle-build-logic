@@ -20,6 +20,9 @@ jobs:
     name: Assemble
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      # Used for GitHub Packages fallback repository
+      packages: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -31,12 +34,18 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.1
       - name: Assemble
-        run: ./gradlew assemble
+        run: ./gradlew assemble --info
+        env:
+          # Used for GitHub Packages fallback repository
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   check:
     name: Check
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      # Used for GitHub Packages fallback repository
+      packages: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -51,11 +60,17 @@ jobs:
         uses: gradle/actions/setup-gradle@v6.4.1
       - name: Check
         run: ./gradlew check -x test
+        env:
+          # Used for GitHub Packages fallback repository
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   test:
     name: Test
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      # Used for GitHub Packages fallback repository
+      packages: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -74,10 +89,18 @@ jobs:
           ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY_CONTENTS }}
+          # Used for GitHub Packages fallback repository
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Test
         run: ./gradlew test
+        env:
+          # Used for GitHub Packages fallback repository
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Generate coverage report
         run: ./gradlew :testCodeCoverageReport
+        env:
+          # Used for GitHub Packages fallback repository
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Cache SonarQube packages
         uses: actions/cache@v6.1.0
         with:
@@ -88,6 +111,8 @@ jobs:
         run: ./gradlew sonar -Dsonar.coverage.jacoco.xmlReportPaths=build/reports/jacoco/testCodeCoverageReport/testCodeCoverageReport.xml
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          # Used for GitHub Packages fallback repository
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   verify-lockfile:
     name: Verify GitHub lockfile

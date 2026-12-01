@@ -8,7 +8,16 @@ pluginManagement {
 			}
 		}
 		exclusiveContent {
-			forRepository { maven("https://maven.jaronline.dev/releases/") }
+			forRepositories(
+// 				maven("https://maven.jaronline.dev/releases/"),
+				// Fallback repository for Jaronline gradle-build-logic plugins
+				maven("https://maven.pkg.github.com/Jaronline/gradle-build-logic") {
+					credentials {
+						username = providers.environmentVariable("GITHUB_ACTOR").orNull
+						password = providers.environmentVariable("GITHUB_TOKEN").orNull
+					}
+				},
+			)
 			filter {
 				@Suppress("UnstableApiUsage")
 				includeGroupAndSubgroups("dev.jaronline")
