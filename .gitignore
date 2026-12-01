@@ -59,3 +59,4 @@ release-notes.txt
 signing-key
 *.pub
 *.asc
+gradle/verification-keyring.gpg
