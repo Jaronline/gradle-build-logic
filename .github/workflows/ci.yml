@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
       # Used for GitHub Packages fallback repository
       packages: read
     steps:
@@ -34,7 +35,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.1
       - name: Assemble
-        run: ./gradlew assemble --info
+        run: ./gradlew assemble
         env:
           # Used for GitHub Packages fallback repository
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,6 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
       # Used for GitHub Packages fallback repository
       packages: read
     steps:
@@ -69,6 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
       # Used for GitHub Packages fallback repository
       packages: read
     steps:
@@ -96,19 +99,36 @@ jobs:
         env:
           # Used for GitHub Packages fallback repository
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Generate coverage report
-        run: ./gradlew :testCodeCoverageReport
-        env:
-          # Used for GitHub Packages fallback repository
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sonar:
+    name: Sonar Analysis
+    runs-on: ubuntu-latest
+    if: (github.event_name != 'pull_request' || github.event.pull_request.head.repo.owner.login == 'Jaronline') && github.actor != 'dependabot[bot]'
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # Used for GitHub Packages fallback repository
+      packages: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Setup Java
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          java-version: ${{ env.JAVA_VERSION }}
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6.4.1
       - name: Cache SonarQube packages
         uses: actions/cache@v6.1.0
         with:
           path: ~/.sonar/cache
           key: ${{ runner.os }}-sonar
           restore-keys: ${{ runner.os }}-sonar
-      - name: Analyze
-        run: ./gradlew sonar -Dsonar.coverage.jacoco.xmlReportPaths=build/reports/jacoco/testCodeCoverageReport/testCodeCoverageReport.xml
+      - name: Build and analyze
+        run: ./gradlew assemble :testCodeCoverageReport sonar -Dsonar.coverage.jacoco.xmlReportPaths=build/reports/jacoco/testCodeCoverageReport/testCodeCoverageReport.xml
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           # Used for GitHub Packages fallback repository
@@ -126,6 +146,7 @@ jobs:
       - assemble
       - check
       - test
+      - sonar
       - verify-lockfile
     if: always()
     runs-on: ubuntu-latest
