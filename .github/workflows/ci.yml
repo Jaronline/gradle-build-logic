@@ -11,9 +11,19 @@ env:
   JAVA_DISTRIBUTION: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
   JAVA_VERSION: ${{ vars.JAVA_VERSION || 25 }}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  assemble:
+    name: Assemble
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # Used for GitHub Packages fallback repository
+      packages: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -24,12 +34,20 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.1
-      - name: Build
-        run: ./gradlew build -x check test
+      - name: Assemble
+        run: ./gradlew assemble
+        env:
+          # Used for GitHub Packages fallback repository
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   check:
     name: Check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # Used for GitHub Packages fallback repository
+      packages: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -44,14 +62,18 @@ jobs:
         uses: gradle/actions/setup-gradle@v6.4.1
       - name: Check
         run: ./gradlew check -x test
+        env:
+          # Used for GitHub Packages fallback repository
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   test:
     name: Test
     runs-on: ubuntu-latest
-    env:
-      ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
-      ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
-      ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY_CONTENTS }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # Used for GitHub Packages fallback repository
+      packages: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -64,8 +86,53 @@ jobs:
         uses: gradle/actions/setup-gradle@v6.4.1
       - name: Smoke Test
         run: ./gradlew smokeTest
+        env:
+          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY_CONTENTS }}
+          # Used for GitHub Packages fallback repository
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Test
         run: ./gradlew test
+        env:
+          # Used for GitHub Packages fallback repository
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sonar:
+    name: Sonar Analysis
+    runs-on: ubuntu-latest
+    if: (github.event_name != 'pull_request' || github.event.pull_request.head.repo.owner.login == 'Jaronline') && github.actor != 'dependabot[bot]'
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # Used for GitHub Packages fallback repository
+      packages: read
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Setup Java
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          java-version: ${{ env.JAVA_VERSION }}
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6.4.1
+      - name: Cache SonarQube packages
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+      - uses: SonarSource/sonarqube-auth-action@v1.2
+        id: auth
+      - name: Build and analyze
+        run: ./gradlew jacocoTestReport sonar -Dsonar.coverage.jacoco.xmlReportPaths=build/reports/jacoco/test/jacocoTestReport.xml
+        env:
+          # Used for GitHub Packages fallback repository
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   verify-lockfile:
     name: Verify GitHub lockfile
@@ -76,9 +143,10 @@ jobs:
   summary:
     name: CI Summary
     needs:
-      - build
+      - assemble
       - check
       - test
+      - sonar
       - verify-lockfile
     if: always()
     runs-on: ubuntu-latest

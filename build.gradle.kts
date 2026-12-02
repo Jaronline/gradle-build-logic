@@ -23,6 +23,7 @@ plugins {
 	alias(libs.plugins.dokka)
 	id("dev.jaronline.jar")
 	alias(libs.plugins.maven.publish)
+	alias(libs.plugins.sonar)
 	alias(libs.plugins.jaronline.mockito) apply false
 }
 
@@ -88,6 +89,13 @@ testing {
 
 jacoco.aggregation {
 	testSuites("test", "integrationTest")
+}
+
+sonar {
+	properties {
+		property("sonar.projectKey", "Jaronline_gradle-build-logic")
+		property("sonar.organization", "jaronline")
+	}
 }
 
 sourceSets {
@@ -272,6 +280,20 @@ allprojects {
 						runtimeOnly(junitJupiter("engine"))
 						runtimeOnly(junitPlatform("launcher"))
 					}
+				}
+			}
+		}
+	}
+
+	plugins.withId("jacoco") {
+		val jacoco = the<JacocoPluginExtension>()
+
+		tasks.withType<JacocoReport>().configureEach {
+			reports {
+				xml.required = true
+
+				if (name == "jacocoIntegrationTestReport") {
+					xml.outputLocation = file("${jacoco.reportsDirectory.get()}/integrationTest/$name.xml")
 				}
 			}
 		}
