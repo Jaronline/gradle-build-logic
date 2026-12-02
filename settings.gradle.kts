@@ -9,7 +9,7 @@ pluginManagement {
 		}
 		exclusiveContent {
 			forRepositories(
-// 				maven("https://maven.jaronline.dev/releases/"),
+				maven("https://maven.jaronline.dev/releases/"),
 				// Fallback repository for Jaronline gradle-build-logic plugins
 				maven("https://maven.pkg.github.com/Jaronline/gradle-build-logic") {
 					credentials {
