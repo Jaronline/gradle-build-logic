@@ -285,6 +285,14 @@ allprojects {
 		}
 	}
 
+	plugins.withId("jacoco") {
+		tasks.withType<JacocoReport>().configureEach {
+			reports {
+				xml.required = true
+			}
+		}
+	}
+
 	plugins.withId("java-gradle-plugin") {
 		gradlePlugin {
 			if (path != ":") {
