@@ -95,11 +95,6 @@ sonar {
 	properties {
 		property("sonar.projectKey", "Jaronline_gradle-build-logic")
 		property("sonar.organization", "jaronline")
-		property(
-			"sonar.coverage.jacoco.xmlReportPaths",
-			listOf("test/jacocoTestReport.xml", "integrationTest/jacocoIntegrationTestReport.xml")
-				.joinToString(",") { "build/reports/jacoco/$it" },
-		)
 	}
 }
 

@@ -129,7 +129,7 @@ jobs:
       - uses: SonarSource/sonarqube-auth-action@v1.2
         id: auth
       - name: Build and analyze
-        run: ./gradlew jacocoTestReport sonar
+        run: ./gradlew jacocoTestReport sonar -Dsonar.coverage.jacoco.xmlReportPaths=build/reports/jacoco/test/jacocoTestReport.xml
         env:
           # Used for GitHub Packages fallback repository
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
