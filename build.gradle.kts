@@ -95,6 +95,11 @@ sonar {
 	properties {
 		property("sonar.projectKey", "Jaronline_gradle-build-logic")
 		property("sonar.organization", "jaronline")
+		property(
+			"sonar.coverage.jacoco.xmlReportPaths",
+			listOf("test/jacocoTestReport.xml", "integrationTest/jacocoIntegrationTestReport.xml")
+				.joinToString(",") { "build/reports/jacoco/$it" },
+		)
 	}
 }
 
@@ -286,9 +291,15 @@ allprojects {
 	}
 
 	plugins.withId("jacoco") {
+		val jacoco = the<JacocoPluginExtension>()
+
 		tasks.withType<JacocoReport>().configureEach {
 			reports {
 				xml.required = true
+
+				if (name == "jacocoIntegrationTestReport") {
+					xml.outputLocation = file("${jacoco.reportsDirectory.get()}/integrationTest/$name.xml")
+				}
 			}
 		}
 	}
