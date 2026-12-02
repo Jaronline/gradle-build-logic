@@ -77,8 +77,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
       - name: Setup Java
         uses: actions/setup-java@v6.3.0
         with:
