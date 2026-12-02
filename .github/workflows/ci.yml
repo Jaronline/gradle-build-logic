@@ -107,6 +107,7 @@ jobs:
       contents: read
       # Used for GitHub Packages fallback repository
       packages: read
+      id-token: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -125,10 +126,11 @@ jobs:
           path: ~/.sonar/cache
           key: ${{ runner.os }}-sonar
           restore-keys: ${{ runner.os }}-sonar
+      - uses: SonarSource/sonarqube-auth-action@v1.2
+        id: auth
       - name: Build and analyze
         run: ./gradlew jacocoTestReport sonar
         env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           # Used for GitHub Packages fallback repository
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
