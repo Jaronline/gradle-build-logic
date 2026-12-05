@@ -3,7 +3,7 @@ build-logic = "0.14.0"
 
 # Common
 java = "25"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 
 # Testing
 junit = "6.1.3"
