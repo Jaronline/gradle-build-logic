@@ -8,7 +8,7 @@ plugins {
     id("dev.jaronline.jar")
     id("org.jetbrains.dokka")
     alias(libs.plugins.jaronline.mockito)
-    id("dev.jaronline.report.jacoco")
+    id("jacoco")
 }
 
 group = "${buildProperties.groupId.get()}.project"
