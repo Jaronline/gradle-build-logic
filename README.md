@@ -38,7 +38,7 @@ Then apply one or more of the plugins to your project:
 ```kotlin
 // build.gradle.kts
 plugins {
-    id("dev.jaronline.<plugin>") version "0.14.0"
+    id("dev.jaronline.<plugin>") version "0.15.0"
 }
 ```
 
