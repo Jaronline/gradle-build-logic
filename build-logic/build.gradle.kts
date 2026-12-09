@@ -53,10 +53,6 @@ gradlePlugin {
 			id = "dev.jaronline.jar"
 			implementationClass = "dev.jaronline.gradle.project.JarPlugin"
 		}
-		register("jacoco") {
-			id = "dev.jaronline.report.jacoco"
-			implementationClass = "dev.jaronline.gradle.test.JacocoReportPlugin"
-		}
 	}
 }
 

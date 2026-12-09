@@ -288,6 +288,15 @@ allprojects {
 	plugins.withId("jacoco") {
 		val jacoco = the<JacocoPluginExtension>()
 
+		val jacocoTestReport =
+			tasks.named<JacocoReport>("jacocoTestReport") {
+				dependsOn(tasks.test)
+			}
+
+		tasks.test {
+			finalizedBy(jacocoTestReport)
+		}
+
 		tasks.withType<JacocoReport>().configureEach {
 			reports {
 				xml.required = true

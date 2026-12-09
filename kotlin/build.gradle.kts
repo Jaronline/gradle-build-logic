@@ -3,7 +3,7 @@ plugins {
 	`kotlin-dsl`
 	id("dev.jaronline.jar")
 	id("org.jetbrains.dokka")
-	id("dev.jaronline.report.jacoco")
+	id("jacoco")
 }
 
 group = "${buildProperties.groupId.get()}.kotlin"
