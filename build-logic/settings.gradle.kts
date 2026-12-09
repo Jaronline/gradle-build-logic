@@ -1,3 +1,9 @@
+pluginManagement {
+	repositories {
+		gradlePluginPortal()
+	}
+}
+
 dependencyResolutionManagement {
 	versionCatalogs {
 		register("libs") {
@@ -6,4 +12,4 @@ dependencyResolutionManagement {
 	}
 }
 
-rootProject.name = "buildSrc"
+rootProject.name = "build-logic"

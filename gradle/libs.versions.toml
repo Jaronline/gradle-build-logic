@@ -1,5 +1,5 @@
 [versions]
-build-logic = "0.14.0"
+build-logic = "0.15.0"
 
 # Common
 java = "25"
@@ -29,6 +29,9 @@ plugin-dokka = { group = "org.jetbrains.dokka", name = "org.jetbrains.dokka.grad
 plugin-spotless = { group = "com.diffplug.spotless", name = "com.diffplug.spotless.gradle.plugin", version.ref = "plugin-spotless" }
 # https://maven.blamejared.com/net/mezzdev/java-formatting/net.mezzdev.java-formatting.gradle.plugin/maven-metadata.xml
 plugin-java-formatting = { group = "net.mezzdev.java-formatting", name = "net.mezzdev.java-formatting.gradle.plugin", version.ref = "plugin-java-formatting" }
+
+# Jaronline
+jaronline-build-logic = { group = "dev.jaronline.gradle", name = "gradle-build-logic", version.ref = "build-logic" }
 
 [plugins]
 dokka = { id = "org.jetbrains.dokka", version.ref = "plugin-dokka" }
