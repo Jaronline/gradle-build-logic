@@ -3,10 +3,34 @@ plugins {
 }
 
 repositories {
+	exclusiveContent {
+		forRepository { maven("https://maven.blamejared.com/") }
+		filter {
+			includeGroup("net.mezzdev.java-formatting")
+			includeModule("net.mezzdev.gradle", "JavaFormatting")
+		}
+	}
+	exclusiveContent {
+		forRepositories(
+			maven("https://maven.jaronline.dev/releases/"),
+			// Fallback repository for Jaronline gradle-build-logic plugins
+			maven("https://maven.pkg.github.com/Jaronline/gradle-build-logic") {
+				credentials {
+					username = providers.environmentVariable("GITHUB_ACTOR").orNull
+					password = providers.environmentVariable("GITHUB_TOKEN").orNull
+				}
+			},
+		)
+		filter {
+			@Suppress("UnstableApiUsage")
+			includeGroupAndSubgroups("dev.jaronline.gradle")
+		}
+	}
 	gradlePluginPortal()
 }
 
 dependencies {
+	implementation(libs.jaronline.build.logic)
 	implementation(libs.plugin.changelog)
 	implementation(libs.plugin.spotless.changelog)
 }
@@ -39,12 +63,10 @@ gradlePlugin {
 sourceSets {
 	named("main") {
 		java.setSrcDirs(listOf<String>())
-		groovy.setSrcDirs(listOf<String>())
 		resources.setSrcDirs(listOf<String>())
 	}
 	named("test") {
 		java.setSrcDirs(listOf<String>())
-		groovy.setSrcDirs(listOf<String>())
 		kotlin.setSrcDirs(listOf<String>())
 		resources.setSrcDirs(listOf<String>())
 	}
