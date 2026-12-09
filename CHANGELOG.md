@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Added
 
+- Changelog plugin using `org.jetbrains.changelog` and `com.diffplug.spotless-changelog` with default configuration
+- `org.jetbrains.changelog` extension methods
+
 ### Changed
 
 ### Deprecated

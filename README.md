@@ -45,6 +45,7 @@ plugins {
 ## Plugins
 
 - `dev.jaronline.formatting`
+- `dev.jaronline.project.changelog`
 - `dev.jaronline.project.kotlin`
 - `dev.jaronline.project.readme-template`
 - `dev.jaronline.project.subproject-dependencies`
