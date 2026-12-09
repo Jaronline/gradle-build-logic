@@ -135,6 +135,8 @@ dependencies {
 	api(libs.plugin.java.formatting)
 	api(kotlin("gradle-plugin", libs.versions.kotlin.get()))
 	api(libs.plugin.dokka)
+	api(libs.plugin.changelog)
+	api(libs.plugin.spotless.changelog)
 }
 
 gradlePlugin {
@@ -207,6 +209,7 @@ repositories {
 		}
 	}
 	mavenCentral()
+	gradlePluginPortal()
 }
 
 publishing {
@@ -339,6 +342,10 @@ allprojects {
 							register("readmeTemplate") {
 								id = "dev.jaronline.project.readme-template"
 								implementationClass = "dev.jaronline.gradle.project.readme.ReadmeTemplatePlugin"
+							}
+							register("changelog") {
+								id = "dev.jaronline.project.changelog"
+								implementationClass = "dev.jaronline.gradle.project.changelog.ChangelogPlugin"
 							}
 						},
 					":reporting" to

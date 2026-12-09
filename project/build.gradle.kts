@@ -17,6 +17,11 @@ repositories {
     gradlePluginPortal()
 }
 
+dependencies {
+    implementation(libs.plugin.changelog)
+	implementation(libs.plugin.spotless.changelog)
+}
+
 testing {
     @Suppress("UnstableApiUsage")
     suites {
