@@ -1,5 +1,5 @@
 [versions]
-build-logic = "0.15.0"
+build-logic = "0.16.0"
 
 # Common
 java = "25"
@@ -45,3 +45,4 @@ jaronline-subproject-dependencies = { id = "dev.jaronline.project.subproject-dep
 jaronline-readme-template = { id = "dev.jaronline.project.readme-template", version.ref = "build-logic" }
 jaronline-mockito = { id = "dev.jaronline.test.mockito", version.ref = "build-logic" }
 jaronline-jacoco-aggregation = { id = "dev.jaronline.reporting.jacoco.aggregation", version.ref = "build-logic" }
+jaronline-changelog = { id = "dev.jaronline.project.changelog", version.ref = "build-logic" }

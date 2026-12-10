@@ -2,6 +2,9 @@ import com.diffplug.gradle.spotless.KotlinExtension
 import dev.jaronline.gradle.formatting.baseJaronlineRules
 import dev.jaronline.gradle.kotlin.kotlin
 import dev.jaronline.gradle.project.blameJared
+import dev.jaronline.gradle.project.changelog.defaultReleaseNotesFile
+import dev.jaronline.gradle.project.changelog.monorepoVersionPrefix
+import dev.jaronline.gradle.project.changelog.semverIntroduction
 import dev.jaronline.gradle.project.githubPackages
 import dev.jaronline.gradle.project.jaronline
 import dev.jaronline.gradle.publish.gitScm
@@ -14,7 +17,7 @@ import dev.jaronline.gradle.test.junitPlatform
 
 plugins {
 	id("dev.jaronline.project")
-	id("dev.jaronline.changelog")
+	alias(libs.plugins.jaronline.changelog)
 	alias(libs.plugins.jaronline.subproject.dependencies)
 	alias(libs.plugins.jaronline.readme.template)
 	alias(libs.plugins.jaronline.formatting)
@@ -393,4 +396,11 @@ readmeTemplate {
 			"version" to spotlessChangelog.versionLast,
 			"pluginsList" to gradlePlugin.plugins.sortedBy { it.id }.joinToString("\n") { "- `${it.id}`" },
 		)
+}
+
+changelog {
+	monorepoVersionPrefix(project)
+	semverIntroduction()
+	defaultReleaseNotesFile()
+	repositoryUrl.set("https://${buildProperties.githubUrl.get()}")
 }
