@@ -8,9 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Added
 
-- Changelog plugin using `org.jetbrains.changelog` and `com.diffplug.spotless-changelog` with default configuration
-- `org.jetbrains.changelog` extension methods
-
 ### Changed
 
 ### Deprecated
@@ -20,6 +17,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 ### Fixed
 
 ### Security
+
+## [0.16.0] - 2026-12-10
+
+### Added
+
+- Changelog plugin using `org.jetbrains.changelog` and `com.diffplug.spotless-changelog` with default configuration
+- `org.jetbrains.changelog` extension methods
 
 ## [0.15.0] - 2026-12-09
 
@@ -159,7 +163,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Kotlin project plugin
 - Base plugin for shared properties and extensions
 
-[Unreleased]: https://github.com/Jaronline/gradle-build-logic/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/Jaronline/gradle-build-logic/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.12.0...v0.13.0
