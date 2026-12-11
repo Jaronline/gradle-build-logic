@@ -1,4 +1,4 @@
-package dev.jaronline.gradle.build
+package dev.jaronline.gradle
 
 import org.gradle.api.Plugin
 import org.gradle.api.Project

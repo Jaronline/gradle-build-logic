@@ -1,7 +1,5 @@
-package dev.jaronline.gradle.project
+package dev.jaronline.gradle
 
-import dev.jaronline.gradle.build.BuildPropertiesExtension
-import dev.jaronline.gradle.build.BuildPropertiesPlugin
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project

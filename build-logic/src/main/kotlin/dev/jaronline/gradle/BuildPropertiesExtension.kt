@@ -1,4 +1,4 @@
-package dev.jaronline.gradle.build
+package dev.jaronline.gradle
 
 import dev.jaronline.gradle.project.build.BaseBuildPropertiesExtension
 import dev.jaronline.gradle.project.build.GeoVersionConstraint
@@ -14,7 +14,6 @@ abstract class BuildPropertiesExtension
 	) : BaseBuildPropertiesExtension(providers, versionCatalogs) {
 		val libs = findVersionCatalog("libs")
 
-		val vendor = gradleProperty("vendor")
 		val groupId = gradleProperty("group_id")
 		val githubUrl = gradleProperty("github_url")
 

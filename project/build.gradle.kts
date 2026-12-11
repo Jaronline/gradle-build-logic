@@ -5,7 +5,6 @@ import dev.jaronline.gradle.test.mockito.useMockitoAgent
 plugins {
     id("dev.jaronline.project")
     `kotlin-dsl`
-    id("dev.jaronline.jar")
     id("org.jetbrains.dokka")
     alias(libs.plugins.jaronline.mockito)
     id("jacoco")
