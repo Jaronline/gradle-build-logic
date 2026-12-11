@@ -11,16 +11,7 @@ repositories {
 		}
 	}
 	exclusiveContent {
-		forRepositories(
-			maven("https://maven.jaronline.dev/releases/"),
-			// Fallback repository for Jaronline gradle-build-logic plugins
-			maven("https://maven.pkg.github.com/Jaronline/gradle-build-logic") {
-				credentials {
-					username = providers.environmentVariable("GITHUB_ACTOR").orNull
-					password = providers.environmentVariable("GITHUB_TOKEN").orNull
-				}
-			},
-		)
+		forRepository { maven("https://maven.jaronline.dev/releases/") }
 		filter {
 			@Suppress("UnstableApiUsage")
 			includeGroupAndSubgroups("dev.jaronline.gradle")
@@ -37,15 +28,11 @@ gradlePlugin {
 	plugins {
 		register("buildProperties") {
 			id = "dev.jaronline.build-properties"
-			implementationClass = "dev.jaronline.gradle.build.BuildPropertiesPlugin"
+			implementationClass = "dev.jaronline.gradle.BuildPropertiesPlugin"
 		}
 		register("project") {
 			id = "dev.jaronline.project"
-			implementationClass = "dev.jaronline.gradle.project.ProjectPlugin"
-		}
-		register("jar") {
-			id = "dev.jaronline.jar"
-			implementationClass = "dev.jaronline.gradle.project.JarPlugin"
+			implementationClass = "dev.jaronline.gradle.ProjectPlugin"
 		}
 	}
 }

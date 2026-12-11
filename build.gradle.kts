@@ -7,6 +7,7 @@ import dev.jaronline.gradle.project.changelog.monorepoVersionPrefix
 import dev.jaronline.gradle.project.changelog.semverIntroduction
 import dev.jaronline.gradle.project.githubPackages
 import dev.jaronline.gradle.project.jaronline
+import dev.jaronline.gradle.project.versionedJaronlineManifest
 import dev.jaronline.gradle.publish.gitScm
 import dev.jaronline.gradle.publish.jaronlineDeveloper
 import dev.jaronline.gradle.publish.mitLicense
@@ -24,7 +25,6 @@ plugins {
 	alias(libs.plugins.jaronline.jacoco.aggregation)
 	`kotlin-dsl`
 	alias(libs.plugins.dokka)
-	id("dev.jaronline.jar")
 	alias(libs.plugins.maven.publish)
 	alias(libs.plugins.sonar)
 	alias(libs.plugins.jaronline.mockito) apply false
@@ -266,6 +266,10 @@ afterEvaluate {
 }
 
 allprojects {
+	tasks.withType<Jar>().configureEach {
+		versionedJaronlineManifest()
+	}
+
 	plugins.withId("jvm-test-suite") {
 		testing {
 			suites {
