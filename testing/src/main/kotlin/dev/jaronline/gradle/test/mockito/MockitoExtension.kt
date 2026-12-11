@@ -31,6 +31,8 @@ abstract class MockitoExtension {
 	 *
 	 * @author JaronZ
 	 * @since 0.11.0
+	 *
+	 * @sample dev.jaronline.samples.test.mockito.librarySample
 	 */
 	fun library(artifact: String): Provider<String> = version.map { mockitoLibrary(artifact, it) }
 }

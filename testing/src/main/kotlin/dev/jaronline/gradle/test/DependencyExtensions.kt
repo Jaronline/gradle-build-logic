@@ -13,6 +13,9 @@ import org.gradle.api.plugins.jvm.JvmComponentDependencies
  *
  * @author JaronZ
  * @since 0.11.0
+ *
+ * @sample dev.jaronline.samples.test.unversionedJunitSample
+ * @sample dev.jaronline.samples.test.versionedJunitSample
  */
 fun DependencyHandler.junit(
 	group: String,
@@ -29,6 +32,9 @@ fun DependencyHandler.junit(
  *
  * @author JaronZ
  * @since 0.11.0
+ *
+ * @sample dev.jaronline.samples.test.unversionedJunitJupiterSample
+ * @sample dev.jaronline.samples.test.versionedJunitJupiterSample
  */
 fun DependencyHandler.junitJupiter(
 	artifact: String,
@@ -44,6 +50,9 @@ fun DependencyHandler.junitJupiter(
  *
  * @author JaronZ
  * @since 0.11.0
+ *
+ * @sample dev.jaronline.samples.test.unversionedJunitPlatformSample
+ * @sample dev.jaronline.samples.test.versionedJunitPlatformSample
  */
 fun DependencyHandler.junitPlatform(
 	artifact: String,
@@ -60,6 +69,9 @@ fun DependencyHandler.junitPlatform(
  *
  * @author JaronZ
  * @since 0.12.0
+ *
+ * @sample dev.jaronline.samples.test.unversionedJunitSample
+ * @sample dev.jaronline.samples.test.versionedJunitSample
  */
 @Suppress("UnstableApiUsage")
 fun JvmComponentDependencies.junit(
@@ -77,6 +89,9 @@ fun JvmComponentDependencies.junit(
  *
  * @author JaronZ
  * @since 0.12.0
+ *
+ * @sample dev.jaronline.samples.test.unversionedJunitJupiterSample
+ * @sample dev.jaronline.samples.test.versionedJunitJupiterSample
  */
 @Suppress("UnstableApiUsage")
 fun JvmComponentDependencies.junitJupiter(
@@ -93,6 +108,9 @@ fun JvmComponentDependencies.junitJupiter(
  *
  * @author JaronZ
  * @since 0.12.0
+ *
+ * @sample dev.jaronline.samples.test.unversionedJunitPlatformSample
+ * @sample dev.jaronline.samples.test.versionedJunitPlatformSample
  */
 @Suppress("UnstableApiUsage")
 fun JvmComponentDependencies.junitPlatform(

@@ -12,6 +12,9 @@ import org.gradle.api.plugins.jvm.JvmComponentDependencies
  *
  * @author JaronZ
  * @since 0.11.0
+ *
+ * @sample dev.jaronline.samples.test.mockito.unversionedMockitoSample
+ * @sample dev.jaronline.samples.test.mockito.versionedMockitoSample
  */
 fun DependencyHandler.mockito(
 	artifact: String,
@@ -27,6 +30,9 @@ fun DependencyHandler.mockito(
  *
  * @author JaronZ
  * @since 0.12.0
+ *
+ * @sample dev.jaronline.samples.test.mockito.unversionedMockitoSample
+ * @sample dev.jaronline.samples.test.mockito.versionedMockitoSample
  */
 @Suppress("UnstableApiUsage")
 fun JvmComponentDependencies.mockito(
