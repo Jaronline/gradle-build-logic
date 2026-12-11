@@ -11,6 +11,10 @@ import org.gradle.kotlin.dsl.named
 import org.gradle.kotlin.dsl.register
 import org.gradle.language.jvm.tasks.ProcessResources
 
+/**
+ * @author JaronZ
+ * @since 0.6.0
+ */
 class SubprojectDependenciesPlugin : Plugin<Project> {
 	override fun apply(project: Project): Unit =
 		project.run {
