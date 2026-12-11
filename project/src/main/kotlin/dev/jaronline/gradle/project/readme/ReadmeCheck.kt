@@ -9,11 +9,29 @@ import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 
+/**
+ * Checks that the root README file contains the same content as the generated README file.
+ *
+ * @author JaronZ
+ * @since 0.7.0
+ */
 abstract class ReadmeCheck : DefaultTask() {
+	/**
+	 * The generated README to compare against the root README.
+	 *
+	 * @author JaronZ
+	 * @since 0.7.0
+	 */
 	@get:InputFile
 	@get:PathSensitive(PathSensitivity.NONE)
 	abstract val generatedReadme: RegularFileProperty
 
+	/**
+	 * The root README to compare against the generated README.
+	 *
+	 * @author JaronZ
+	 * @since 0.7.0
+	 */
 	@get:InputFile
 	@get:Optional
 	@get:PathSensitive(PathSensitivity.NONE)

@@ -7,6 +7,10 @@ import org.gradle.kotlin.dsl.configure
 import com.diffplug.spotless.changelog.gradle.ChangelogPlugin as SpotlessChangelogPlugin
 import org.jetbrains.changelog.ChangelogPlugin as JBChangelogPlugin
 
+/**
+ * @author JaronZ
+ * @since 0.16.0
+ */
 class ChangelogPlugin : Plugin<Project> {
 	override fun apply(project: Project): Unit =
 		project.run {
