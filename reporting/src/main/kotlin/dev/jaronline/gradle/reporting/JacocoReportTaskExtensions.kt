@@ -9,6 +9,21 @@ import org.gradle.kotlin.dsl.the
 import org.gradle.testing.jacoco.plugins.JacocoPluginExtension
 import org.gradle.testing.jacoco.tasks.JacocoReport
 
+/**
+ * Registers a JaCoCo report task using the provided Test task.
+ *
+ * @receiver The project to create the task in
+ * @param testTask The Test task to use
+ * @return The created JaCoCo report task
+ * @throws org.gradle.api.GradleException When the jacoco plugin is not applied to the project
+ * or the sourceSets extension cannot be found
+ * @throws JacocoTaskExistsException When the task name is already in use by another task
+ *
+ * @author JaronZ
+ * @since 0.13.0
+ *
+ * @see JacocoReport
+ */
 fun Project.jacocoReportTask(testTask: TaskProvider<Test>): TaskProvider<JacocoReport> {
 	checkRequirements("jacocoReportTask(TaskProvider<Test>)")
 
@@ -38,6 +53,21 @@ fun Project.jacocoReportTask(testTask: TaskProvider<Test>): TaskProvider<JacocoR
 	}
 }
 
+/**
+ * Registers a JaCoCo report task using the provided Test task.
+ *
+ * @receiver The project to create the task in
+ * @param testTask The Test task to use
+ * @return The created JaCoCo report task
+ * @throws org.gradle.api.GradleException When the jacoco plugin is not applied to the project
+ * or the sourceSets extension cannot be found
+ * @throws JacocoTaskExistsException When the task name is already in use by another task
+ *
+ * @author JaronZ
+ * @since 0.14.0
+ *
+ * @see JacocoReport
+ */
 fun Project.jacocoReportTask(testTask: Test): TaskProvider<JacocoReport> {
 	checkRequirements("jacocoReportTask(Test)")
 
@@ -67,6 +97,22 @@ fun Project.jacocoReportTask(testTask: Test): TaskProvider<JacocoReport> {
 	}
 }
 
+/**
+ * Registers a JaCoCo report task for multiple Test tasks.
+ *
+ * @receiver The project to create the task in
+ * @param name The task name to use
+ * @param testTasks The Test tasks to use
+ * @return The created JaCoCo report task
+ * @throws org.gradle.api.GradleException When the jacoco plugin is not applied to the project
+ * or the sourceSets extension cannot be found
+ * @throws JacocoTaskExistsException When the task name is already in use by another task
+ *
+ * @author JaronZ
+ * @since 0.13.0
+ *
+ * @see JacocoReport
+ */
 fun Project.jacocoReportTask(
 	name: String,
 	testTasks: TaskCollection<Test>,
@@ -86,6 +132,22 @@ fun Project.jacocoReportTask(
 	}
 }
 
+/**
+ * Registers a JaCoCo report task for multiple Test tasks.
+ *
+ * @receiver The project to create the task in
+ * @param name The task name to use
+ * @param testTasks The Test tasks to use
+ * @return The created JaCoCo report task
+ * @throws org.gradle.api.GradleException When the jacoco plugin is not applied to the project
+ * or the sourceSets extension cannot be found
+ * @throws JacocoTaskExistsException When the task name is already in use by another task
+ *
+ * @author JaronZ
+ * @since 0.13.0
+ *
+ * @see JacocoReport
+ */
 fun Project.jacocoReportTask(
 	name: String,
 	vararg testTasks: TaskProvider<Test>,
@@ -107,6 +169,22 @@ fun Project.jacocoReportTask(
 	}
 }
 
+/**
+ * Registers a JaCoCo report task for multiple Test tasks.
+ *
+ * @receiver The project to create the task in
+ * @param name The task name to use
+ * @param testTasks The Test tasks to use
+ * @return The created JaCoCo report task
+ * @throws org.gradle.api.GradleException When the jacoco plugin is not applied to the project
+ * or the sourceSets extension cannot be found
+ * @throws JacocoTaskExistsException When the task name is already in use by another task
+ *
+ * @author JaronZ
+ * @since 0.14.0
+ *
+ * @see JacocoReport
+ */
 fun Project.jacocoReportTask(
 	name: String,
 	vararg testTasks: Test,
