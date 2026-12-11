@@ -5,6 +5,10 @@ import org.gradle.api.Project
 import org.gradle.api.artifacts.ExternalModuleDependency
 import org.gradle.kotlin.dsl.create
 
+/**
+ * @author JaronZ
+ * @since 0.11.0
+ */
 class MockitoPlugin : Plugin<Project> {
 	override fun apply(project: Project): Unit =
 		project.run {
