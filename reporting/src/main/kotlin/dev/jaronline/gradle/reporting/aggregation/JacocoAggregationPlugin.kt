@@ -17,6 +17,10 @@ import org.gradle.testing.jacoco.plugins.JacocoCoverageReport
 import org.gradle.testing.jacoco.plugins.JacocoPluginExtension
 import org.gradle.testing.jacoco.plugins.JacocoReportAggregationPlugin
 
+/**
+ * @author JaronZ
+ * @since 0.13.0
+ */
 @Suppress("UnstableApiUsage")
 class JacocoAggregationPlugin : Plugin<Project> {
 	override fun apply(project: Project): Unit =
