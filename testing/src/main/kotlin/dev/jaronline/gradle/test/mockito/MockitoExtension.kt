@@ -26,6 +26,9 @@ abstract class MockitoExtension {
 	/**
 	 * Creates the dependency notation for a [Mockito](https://site.mockito.org) library. Uses the provided [extension version][version] as [Mockito](https://site.mockito.org) version.
 	 *
+	 * @param artifact The artifact name to append to mockito-
+	 * @return A provider containing the Mockito dependency notation
+	 *
 	 * @author JaronZ
 	 * @since 0.11.0
 	 */
