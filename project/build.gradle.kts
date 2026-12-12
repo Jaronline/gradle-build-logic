@@ -3,7 +3,8 @@ import dev.jaronline.gradle.test.junitJupiter
 import dev.jaronline.gradle.test.mockito.useMockitoAgent
 
 plugins {
-    id("dev.jaronline.project")
+	id("dev.jaronline.build-properties")
+    alias(libs.plugins.jaronline.project)
     `kotlin-dsl`
     id("org.jetbrains.dokka")
     alias(libs.plugins.jaronline.mockito)
