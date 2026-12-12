@@ -8,8 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Added
 
-- Project plugin with default project configuration
-
 ### Changed
 
 ### Deprecated
@@ -19,6 +17,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 ### Fixed
 
 ### Security
+
+## [1.0.0] - 2026-12-12
+
+### Added
+
+- Project plugin with default project configuration
 
 ## [0.17.0] - 2026-12-11
 
@@ -171,7 +175,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Kotlin project plugin
 - Base plugin for shared properties and extensions
 
-[Unreleased]: https://github.com/Jaronline/gradle-build-logic/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/Jaronline/gradle-build-logic/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.17.0...v1.0.0
 [0.17.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/Jaronline/gradle-build-logic/compare/v0.14.0...v0.15.0
