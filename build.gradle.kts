@@ -354,6 +354,10 @@ allprojects {
 								id = "dev.jaronline.project.changelog"
 								implementationClass = "dev.jaronline.gradle.project.changelog.ChangelogPlugin"
 							}
+							register("project") {
+								id = "dev.jaronline.project"
+								implementationClass = "dev.jaronline.gradle.project.ProjectPlugin"
+							}
 						},
 					":reporting" to
 						Runnable {
