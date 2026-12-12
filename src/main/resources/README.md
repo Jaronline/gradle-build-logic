@@ -25,8 +25,6 @@ pluginManagement {
 }
 ```
 
-The GitHub Packages repository requires credentials. See [Using a published package](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-gradle-registry#using-a-published-package) for more information.
-
 Then apply one or more of the plugins to your project:
 
 ```kotlin
