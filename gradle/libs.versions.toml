@@ -3,7 +3,7 @@ build-logic = "0.17.0"
 
 # Common
 java = "25"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 
 # Testing
 junit = "6.1.3"
@@ -11,7 +11,7 @@ junit = "6.1.3"
 # Plugins
 plugin-changelog = "2.5.0"
 plugin-spotless-changelog = "3.1.2"
-plugin-dokka = "2.3.0"
+plugin-dokka = "2.3.1"
 plugin-spotless = "8.12.0"
 plugin-maven-publish = "0.37.0"
 plugin-java-formatting = "0.4.0"
