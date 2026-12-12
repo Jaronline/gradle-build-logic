@@ -5,26 +5,26 @@ import dev.jaronline.gradle.test.junitJupiter
 import dev.jaronline.gradle.test.junitPlatform
 import org.gradle.api.artifacts.dsl.DependencyHandler
 
-internal fun DependencyHandler.unversionedJunitSample() {
+private fun DependencyHandler.unversionedJunitSample() {
 	junit("vintage", "vintage-engine")
 }
 
-internal fun DependencyHandler.versionedJunitSample() {
+private fun DependencyHandler.versionedJunitSample() {
 	junit("vintage", "vintage-engine", "6.1.3")
 }
 
-internal fun DependencyHandler.unversionedJunitJupiterSample() {
+private fun DependencyHandler.unversionedJunitJupiterSample() {
 	junitJupiter("api")
 }
 
-internal fun DependencyHandler.versionedJunitJupiterSample() {
+private fun DependencyHandler.versionedJunitJupiterSample() {
 	junitJupiter("api", "6.1.3")
 }
 
-internal fun DependencyHandler.unversionedJunitPlatformSample() {
+private fun DependencyHandler.unversionedJunitPlatformSample() {
 	junitPlatform("launcher")
 }
 
-internal fun DependencyHandler.versionedJunitPlatformSample() {
+private fun DependencyHandler.versionedJunitPlatformSample() {
 	junitPlatform("launcher", "6.1.3")
 }
