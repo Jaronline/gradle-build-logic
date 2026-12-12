@@ -10,14 +10,11 @@ repositories {
 			includeModule("net.mezzdev.gradle", "JavaFormatting")
 		}
 	}
-	exclusiveContent {
-		forRepository { maven("https://maven.jaronline.dev/releases/") }
-		filter {
-			@Suppress("UnstableApiUsage")
-			includeGroupAndSubgroups("dev.jaronline.gradle")
-		}
-	}
+	mavenCentral()
 	gradlePluginPortal()
+	maven("https://maven.jaronline.dev/releases") {
+		name = "jaronline"
+	}
 }
 
 dependencies {
@@ -29,10 +26,6 @@ gradlePlugin {
 		register("buildProperties") {
 			id = "dev.jaronline.build-properties"
 			implementationClass = "dev.jaronline.gradle.BuildPropertiesPlugin"
-		}
-		register("project") {
-			id = "dev.jaronline.project"
-			implementationClass = "dev.jaronline.gradle.ProjectPlugin"
 		}
 	}
 }

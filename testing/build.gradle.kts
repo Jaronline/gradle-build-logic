@@ -1,5 +1,6 @@
 plugins {
-	id("dev.jaronline.project")
+	id("dev.jaronline.build-properties")
+	alias(libs.plugins.jaronline.project)
 	`kotlin-dsl`
 	id("org.jetbrains.dokka")
 	id("jacoco")

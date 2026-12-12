@@ -17,7 +17,8 @@ import dev.jaronline.gradle.test.junitJupiter
 import dev.jaronline.gradle.test.junitPlatform
 
 plugins {
-	id("dev.jaronline.project")
+	id("dev.jaronline.build-properties")
+	alias(libs.plugins.jaronline.project)
 	alias(libs.plugins.jaronline.changelog)
 	alias(libs.plugins.jaronline.subproject.dependencies)
 	alias(libs.plugins.jaronline.readme.template)
@@ -34,6 +35,7 @@ if (buildProperties.projectVersion.isPresent) {
 	spotlessChangelog.forceNextVersion(buildProperties.projectVersion.get())
 }
 
+group = buildProperties.groupId.get()
 version = spotlessChangelog.versionNext
 
 subprojects.forEach {
@@ -124,7 +126,6 @@ val smokeTest =
 	}
 
 dependencies {
-	@Suppress("AvoidDuplicateDependencies")
 	subprojects.forEach {
 		dependencyClasses(project(it.path)) {
 			isTransitive = false
@@ -272,6 +273,32 @@ afterEvaluate {
 allprojects {
 	tasks.withType<Jar>().configureEach {
 		versionedJaronlineManifest()
+	}
+
+	tasks.withType<JavaCompile>().configureEach {
+		options.release.set(JavaVersion.toVersion(libs.versions.java.get()).majorVersion.toInt())
+	}
+
+	plugins.withId("kotlin-dsl") {
+		kotlin {
+			jvmToolchain(JavaLanguageVersion.of(libs.versions.java.get()).asInt())
+		}
+	}
+
+	plugins.withId("dev.jaronline.project") {
+		idea {
+			module {
+				isDownloadSources = true
+				isDownloadJavadoc = false
+			}
+		}
+
+		eclipse {
+			classpath {
+				isDownloadSources = true
+				isDownloadJavadoc = false
+			}
+		}
 	}
 
 	plugins.withId("jvm-test-suite") {
