@@ -23,6 +23,8 @@ import org.gradle.testing.jacoco.tasks.JacocoReport
  * @since 0.13.0
  *
  * @see JacocoReport
+ *
+ * @sample dev.jaronline.samples.reporting.jacocoReportTaskProviderSample
  */
 fun Project.jacocoReportTask(testTask: TaskProvider<Test>): TaskProvider<JacocoReport> {
 	checkRequirements("jacocoReportTask(TaskProvider<Test>)")
@@ -67,6 +69,8 @@ fun Project.jacocoReportTask(testTask: TaskProvider<Test>): TaskProvider<JacocoR
  * @since 0.14.0
  *
  * @see JacocoReport
+ *
+ * @sample dev.jaronline.samples.reporting.jacocoReportTaskTestSample
  */
 fun Project.jacocoReportTask(testTask: Test): TaskProvider<JacocoReport> {
 	checkRequirements("jacocoReportTask(Test)")
@@ -112,6 +116,8 @@ fun Project.jacocoReportTask(testTask: Test): TaskProvider<JacocoReport> {
  * @since 0.13.0
  *
  * @see JacocoReport
+ *
+ * @sample dev.jaronline.samples.reporting.jacocoReportTaskCollectionSample
  */
 fun Project.jacocoReportTask(
 	name: String,
@@ -147,6 +153,8 @@ fun Project.jacocoReportTask(
  * @since 0.13.0
  *
  * @see JacocoReport
+ *
+ * @sample dev.jaronline.samples.reporting.jacocoReportTaskVarargProviderSample
  */
 fun Project.jacocoReportTask(
 	name: String,
@@ -184,6 +192,8 @@ fun Project.jacocoReportTask(
  * @since 0.14.0
  *
  * @see JacocoReport
+ *
+ * @sample dev.jaronline.samples.reporting.jacocoReportTaskVarargTestSample
  */
 fun Project.jacocoReportTask(
 	name: String,
