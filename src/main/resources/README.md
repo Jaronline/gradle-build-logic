@@ -12,21 +12,15 @@
 
 ## Usage
 
-Add the Jaronline Maven repository to plugin resolution:
+Add the Maven repositories to plugin resolution:
 
 ```kotlin
 // settings.gradle.kts
 pluginManagement {
     repositories {
+        mavenCentral()
+        // Fallback for jaronline packages
         maven("https://maven.jaronline.dev/releases/")
-        // Optional fallback repository for gradle-build-logic
-        maven {
-            url = uri("https://maven.pkg.github.com/Jaronline/gradle-build-logic")
-            credentials {
-                username = "<your_github_username>"
-                password = "<your_github_token>"
-            }
-        }
     }
 }
 ```
