@@ -22,6 +22,8 @@ import org.gradle.testing.jacoco.tasks.JacocoReport
  * @since 0.13.0
  *
  * @see JacocoCoverageVerification
+ *
+ * @sample dev.jaronline.samples.reporting.jacocoCoverageVerificationTaskProviderSample
  */
 fun Project.jacocoCoverageVerificationTask(testTask: TaskProvider<Test>): TaskProvider<JacocoCoverageVerification> {
 	checkRequirements("jacocoCoverageVerificationTask(TaskProvider<Test>)")
@@ -60,6 +62,8 @@ fun Project.jacocoCoverageVerificationTask(testTask: TaskProvider<Test>): TaskPr
  * @since 0.14.0
  *
  * @see JacocoCoverageVerification
+ *
+ * @sample dev.jaronline.samples.reporting.jacocoCoverageVerificationTaskTestSample
  */
 fun Project.jacocoCoverageVerificationTask(testTask: Test): TaskProvider<JacocoCoverageVerification> {
 	checkRequirements("jacocoCoverageVerificationTask(Test)")
@@ -99,6 +103,8 @@ fun Project.jacocoCoverageVerificationTask(testTask: Test): TaskProvider<JacocoC
  * @since 0.13.0
  *
  * @see JacocoCoverageVerification
+ *
+ * @sample dev.jaronline.samples.reporting.jacocoCoverageVerificationTaskCollectionSample
  */
 fun Project.jacocoCoverageVerificationTask(
 	name: String,
@@ -134,6 +140,8 @@ fun Project.jacocoCoverageVerificationTask(
  * @since 0.13.0
  *
  * @see JacocoCoverageVerification
+ *
+ * @sample dev.jaronline.samples.reporting.jacocoCoverageVerificationTaskVarargProviderSample
  */
 fun Project.jacocoCoverageVerificationTask(
 	name: String,
@@ -171,6 +179,8 @@ fun Project.jacocoCoverageVerificationTask(
  * @since 0.14.0
  *
  * @see JacocoCoverageVerification
+ *
+ * @sample dev.jaronline.samples.reporting.jacocoCoverageVerificationTaskVarargTestSample
  */
 fun Project.jacocoCoverageVerificationTask(
 	name: String,
