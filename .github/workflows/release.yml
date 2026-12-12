@@ -2,6 +2,10 @@ name: Release
 run-name: Release Gradle Build Logic
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: The version to release (defaults to the next calculated version)
+        required: false
 
 permissions:
   contents: write
@@ -55,12 +59,17 @@ jobs:
         env:
           GITHUB_USER: ${{ vars.CI_USER }}
           GITHUB_EMAIL: ${{ vars.CI_EMAIL }}
-      - name: Get Gradle properties
+      - name: Determine version & tag
         id: next_version
         run: |
-          version="$(./gradlew :properties --property=version -q | grep -Po '(?<=version: ).*')"
+          version="$FORCED_VERSION"
+          if [ -z "$version" ]; then
+            version="$(./gradlew :properties --property=version -q | grep -Po '(?<=version: ).*')"
+          fi
           echo version="$version" >> "$GITHUB_OUTPUT"
           echo tag="v$version" >> "$GITHUB_OUTPUT"
+        env:
+          FORCED_VERSION: ${{ inputs.version }}
       - name: Check tag existence
         run: |
           if git rev-parse "${{ steps.next_version.outputs.tag }}" >/dev/null 2>&1; then
@@ -79,7 +88,7 @@ jobs:
           echo is_prerelease="${{ (steps.semver.outputs.major == '0' || steps.semver.outputs.prerelease != '') && 'true' || 'false' }}" >> "$GITHUB_OUTPUT"
       - name: Patch changelog
         run: |
-          ./gradlew :patchChangelog
+          ./gradlew :patchChangelog -Pversion=${{ steps.next_version.outputs.version }}
       - name: Check changes in CHANGELOG.md
         run: |
           if git diff --exit-code CHANGELOG.md >/dev/null 2>&1; then
@@ -89,7 +98,7 @@ jobs:
           exit 0
       - name: Update README
         run: |
-          ./gradlew :updateReadme
+          ./gradlew :updateReadme -Pversion=${{ steps.next_version.outputs.version }}
       - name: Commit release files
         run: |
           git add CHANGELOG.md README.md

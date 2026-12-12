@@ -30,7 +30,11 @@ plugins {
 	alias(libs.plugins.jaronline.mockito) apply false
 }
 
-version = buildProperties.projectVersion.getOrElse(spotlessChangelog.versionNext)
+if (buildProperties.projectVersion.isPresent) {
+	spotlessChangelog.forceNextVersion(buildProperties.projectVersion.get())
+}
+
+version = spotlessChangelog.versionNext
 
 subprojects.forEach {
 	project.evaluationDependsOn(it.path)
