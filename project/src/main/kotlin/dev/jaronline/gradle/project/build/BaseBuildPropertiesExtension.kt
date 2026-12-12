@@ -65,6 +65,8 @@ abstract class BaseBuildPropertiesExtension
 		 *
 		 * @see VersionCatalog.findVersion
 		 * @see GeoVersionConstraint
+		 *
+		 * @sample dev.jaronline.samples.project.build.versionLookupSample
 		 */
 		fun versionLookup(
 			catalog: VersionCatalog,
@@ -94,6 +96,8 @@ abstract class BaseBuildPropertiesExtension
 		 * @since 0.15.0
 		 *
 		 * @see VersionCatalog.findLibrary
+		 *
+		 * @sample dev.jaronline.samples.project.build.libraryLookupSample
 		 */
 		fun libraryLookup(
 			catalog: VersionCatalog,
@@ -119,6 +123,8 @@ abstract class BaseBuildPropertiesExtension
 		 * @since 0.15.0
 		 *
 		 * @see VersionCatalog.findPlugin
+		 *
+		 * @sample dev.jaronline.samples.project.build.pluginLookupSample
 		 */
 		fun pluginLookup(
 			catalog: VersionCatalog,
@@ -144,6 +150,8 @@ abstract class BaseBuildPropertiesExtension
 		 * @since 0.15.0
 		 *
 		 * @see VersionCatalog.findBundle
+		 *
+		 * @sample dev.jaronline.samples.project.build.bundleLookupSample
 		 */
 		fun bundleLookup(
 			catalog: VersionCatalog,
@@ -169,6 +177,8 @@ abstract class BaseBuildPropertiesExtension
 		 *  @since 0.15.0
 		 *
 		 *  @see VersionCatalogsExtension.find
+		 *
+		 *  @sample dev.jaronline.samples.project.build.findVersionCatalogSample
 		 */
 		fun findVersionCatalog(name: String): VersionCatalog =
 			versionCatalogs?.let {

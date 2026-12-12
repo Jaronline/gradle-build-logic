@@ -20,6 +20,8 @@ import org.gradle.jvm.tasks.Jar
  *
  * @author JaronZ
  * @since 0.17.0
+ *
+ * @sample dev.jaronline.samples.project.defaultManifestSample
  */
 fun Jar.defaultManifest(
 	vendor: String,
@@ -57,6 +59,8 @@ fun Jar.defaultManifest(
  *
  * @author JaronZ
  * @since 0.17.0
+ *
+ * @sample dev.jaronline.samples.project.multiVersionVersionedManifestSample
  */
 fun Jar.versionedManifest(
 	vendor: String,
@@ -93,6 +97,8 @@ fun Jar.versionedManifest(
  *
  * @author JaronZ
  * @since 0.17.0
+ *
+ * @sample dev.jaronline.samples.project.singleVersionVersionedManifestSample
  */
 fun Jar.versionedManifest(
 	vendor: String,
@@ -120,6 +126,8 @@ fun Jar.versionedManifest(
  *
  * @author JaronZ
  * @since 0.17.0
+ *
+ * @sample dev.jaronline.samples.project.projectVersionVersionedManifestSample
  */
 fun Jar.versionedManifest(
 	vendor: String,
@@ -166,6 +174,8 @@ fun Jar.jaronlineManifest(action: Action<Manifest>? = null): Jar = defaultManife
  *
  * @author JaronZ
  * @since 0.17.0
+ *
+ * @sample dev.jaronline.samples.project.multiVersionVersionedJaronlineManifestSample
  */
 fun Jar.versionedJaronlineManifest(
 	specificationVersion: String,
@@ -191,6 +201,8 @@ fun Jar.versionedJaronlineManifest(
  *
  * @author JaronZ
  * @since 0.17.0
+ *
+ * @sample dev.jaronline.samples.project.singleVersionVersionedJaronlineManifestSample
  */
 fun Jar.versionedJaronlineManifest(
 	version: String,

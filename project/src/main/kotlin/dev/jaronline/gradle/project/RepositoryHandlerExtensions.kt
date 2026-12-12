@@ -13,6 +13,9 @@ import org.gradle.kotlin.dsl.maven
  *
  * @author JaronZ
  * @since 0.4.0
+ *
+ * @sample dev.jaronline.samples.project.jaronlineReleasesSample
+ * @sample dev.jaronline.samples.project.jaronlineSnapshotsSample
  */
 fun RepositoryHandler.jaronline(repository: String): MavenArtifactRepository =
 	maven("https://maven.jaronline.dev/$repository") {
@@ -28,6 +31,8 @@ fun RepositoryHandler.jaronline(repository: String): MavenArtifactRepository =
  *
  * @author JaronZ
  * @since 0.4.0
+ *
+ * @sample dev.jaronline.samples.project.jaronlineActionSample
  */
 fun RepositoryHandler.jaronline(
 	repository: String,
@@ -49,6 +54,8 @@ fun RepositoryHandler.jaronline(
  *
  * @author JaronZ
  * @since 0.4.0
+ *
+ * @sample dev.jaronline.samples.project.githubPackagesSample
  */
 fun RepositoryHandler.githubPackages(
 	owner: String,
