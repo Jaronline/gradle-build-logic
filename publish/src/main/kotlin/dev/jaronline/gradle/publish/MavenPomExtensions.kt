@@ -85,6 +85,8 @@ fun MavenPomDeveloperSpec.jaronlineDeveloper() {
  * @since 0.3.0
  *
  * @see MavenPom.scm
+ *
+ * @sample dev.jaronline.samples.publish.gitScmSample
  */
 fun MavenPom.gitScm(repository: Provider<String>) {
 	scm {
