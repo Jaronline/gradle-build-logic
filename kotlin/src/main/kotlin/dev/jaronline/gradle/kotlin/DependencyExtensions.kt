@@ -13,6 +13,8 @@ import org.gradle.api.plugins.jvm.JvmComponentDependencies
  * @since 0.12.0
  *
  * @see [org.gradle.kotlin.dsl.kotlin]
+ *
+ * @sample dev.jaronline.samples.kotlin.kotlinSample
  */
 @Suppress("UnstableApiUsage")
 fun JvmComponentDependencies.kotlin(
