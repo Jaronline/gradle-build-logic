@@ -5,8 +5,10 @@
 **Gradle composite build logic used across multiple Jaronline projects.**
 
 [![GitHub](https://img.shields.io/github/license/jaronline/gradle-build-logic)](https://github.com/jaronline/gradle-build-logic/blob/main/LICENSE)
-[![Version](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.jaronline.dev%2Freleases%2Fdev%2Fjaronline%2Fgradle%2Fgradle-build-logic%2Fmaven-metadata.xml&strategy=highestVersion&label=version)](https://maven.jaronline.dev/#/releases/dev/jaronline/gradle/gradle-build-logic)
 [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=Jaronline_gradle-build-logic&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Jaronline_gradle-build-logic)
+
+[![Maven Central Version](https://img.shields.io/maven-central/v/dev.jaronline.gradle/gradle-build-logic)](https://central.sonatype.com/artifact/dev.jaronline.gradle/gradle-build-logic)
+[![Jaronline Maven Version](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.jaronline.dev%2Freleases%2Fdev%2Fjaronline%2Fgradle%2Fgradle-build-logic%2Fmaven-metadata.xml&strategy=highestVersion&label=jaronline%20maven)](https://maven.jaronline.dev/#/releases/dev/jaronline/gradle/gradle-build-logic)
 
 </div>
 
