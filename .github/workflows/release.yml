@@ -158,6 +158,7 @@ jobs:
 
   publish-maven-central:
     needs: changelog-and-tag
+    if: needs.changelog-and-tag.outputs.is_prerelease == 'false'
     uses: Jaronline/.github/.github/workflows/reusable-maven-central-publish.yml@main
     with:
       java-version: ${{ vars.JAVA_VERSION || 25 }}
