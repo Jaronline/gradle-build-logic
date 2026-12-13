@@ -5,11 +5,11 @@ root:
           - settings.gradle.kts
           - src/*
           - src/**/*
-buildSrc:
+build-logic:
   - changed-files:
       - any-glob-to-any-file:
-          - buildSrc/*
-          - buildSrc/**/*
+          - build-logic/*
+          - build-logic/**/*
 gradlew:
   - changed-files:
       - any-glob-to-any-file:
