@@ -184,8 +184,7 @@ spotless {
 	kotlinGradle {
 		target(
 			"*.gradle.kts",
-			"buildSrc/*.gradle.kts",
-			"buildSrc/*/*.gradle.kts",
+			"build-logic/*.gradle.kts",
 			*subprojects.map { "${it.projectDir.path}/*.gradle.kts" }.toTypedArray(),
 		)
 		baseJaronlineRules()
