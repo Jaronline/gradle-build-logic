@@ -7,108 +7,53 @@ on:
 permissions:
   contents: read
 
-env:
-  JAVA_DISTRIBUTION: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
-  JAVA_VERSION: ${{ vars.JAVA_VERSION || 25 }}
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   assemble:
-    name: Assemble
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-      - name: Setup Java
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-      - name: Assemble
-        run: ./gradlew assemble
+    uses: Jaronline/.github/.github/workflows/reusable-gradle-assemble.yml@main
+    with:
+      java-version: ${{ vars.JAVA_VERSION || 25 }}
+      java-distribution: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
 
   check:
-    name: Check
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Setup Java
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-      - name: Check
-        run: ./gradlew check -x test
+    uses: Jaronline/.github/.github/workflows/reusable-gradle-check.yml@main
+    with:
+      java-version: ${{ vars.JAVA_VERSION || 25 }}
+      java-distribution: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
+      fetch-depth: 0
 
   test:
-    name: Test
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-      - name: Setup Java
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-      - name: Smoke Test
-        run: ./gradlew smokeTest
-        env:
-          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
-          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
-          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY_CONTENTS }}
-      - name: Test
-        run: ./gradlew test
-      - name: Integration Test
-        run: ./gradlew integrationTest
-      - name: Functional Test
-        run: ./gradlew functionalTest
+    uses: Jaronline/.github/.github/workflows/reusable-gradle-test.yml@main
+    strategy:
+      fail-fast: false
+      matrix:
+        test-suite:
+          - smokeTest
+          - test
+          - integrationTest
+          - functionalTest
+    with:
+      java-version: ${{ vars.JAVA_VERSION || 25 }}
+      java-distribution: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
+      test-suite: ${{ matrix.test-suite }}
+    secrets:
+      SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
+      SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+      SIGNING_KEY: ${{ secrets.GPG_KEY_CONTENTS }}
 
   sonar:
-    name: Sonar Analysis
-    runs-on: ubuntu-latest
-    if: (github.event_name != 'pull_request' || github.event.pull_request.head.repo.owner.login == 'Jaronline') && github.actor != 'dependabot[bot]'
-    timeout-minutes: 10
+    uses: Jaronline/.github/.github/workflows/reusable-gradle-sonar.yml@main
     permissions:
       contents: read
       id-token: write
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Setup Java
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-      - name: Cache SonarQube packages
-        uses: actions/cache@v6.1.0
-        with:
-          path: ~/.sonar/cache
-          key: ${{ runner.os }}-sonar
-          restore-keys: ${{ runner.os }}-sonar
-      - uses: SonarSource/sonarqube-auth-action@v1.2
-        id: auth
-      - name: Build and analyze
-        run: ./gradlew jacocoTestReport jacocoIntegrationTestReport sonar -Dsonar.coverage.jacoco.xmlReportPaths=build/reports/jacoco/test/jacocoTestReport.xml,build/reports/jacoco/integrationTest/jacocoIntegrationTestReport.xml
+    with:
+      java-version: ${{ vars.JAVA_VERSION || 25 }}
+      java-distribution: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
+      coverage-report-tasks: 'jacocoTestReport jacocoIntegrationTestReport'
+      sonar-options: '-Dsonar.coverage.jacoco.xmlReportPaths=build/reports/jacoco/test/jacocoTestReport.xml,build/reports/jacoco/integrationTest/jacocoIntegrationTestReport.xml'
 
   verify-lockfile:
     name: Verify GitHub lockfile
