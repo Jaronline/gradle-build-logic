@@ -14,103 +14,21 @@ concurrency:
   group: ${{ github.workflow }}|${{ github.ref_name }}
   cancel-in-progress: true
 
-env:
-  JAVA_DISTRIBUTION: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
-  JAVA_VERSION: ${{ vars.JAVA_VERSION || 25 }}
-
 jobs:
   changelog-and-tag:
-    name: Patch Changelog & Tag
-    runs-on: ubuntu-latest
     permissions:
       contents: write
-    outputs:
-      version: ${{ steps.next_version.outputs.version }}
-      tag: ${{ steps.next_version.outputs.tag }}
-      is_prerelease: ${{ steps.prerelease.outputs.is_prerelease }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-        with:
-          ref: main
-          fetch-tags: true
-          ssh-key: ${{ secrets.CI_SSH_AUTH_KEY }}
-      - name: Setup Java
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-      - name: Setup SSH Signing Key
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ env.SSH_SIGNING_KEY }}" > ~/.ssh/signing_key
-          chmod 600 ~/.ssh/signing_key
-          ssh-keygen -y -f ~/.ssh/signing_key > ~/.ssh/signing_key.pub
-        env:
-          SSH_SIGNING_KEY: ${{ secrets.CI_SSH_SIGNING_KEY }}
-      - name: Configure Git
-        run: |
-          git config --local user.email "${{ env.GITHUB_EMAIL }}"
-          git config --local user.name "${{ env.GITHUB_USER }}"
-          git config --local gpg.format ssh
-          git config --local user.signingkey ~/.ssh/signing_key.pub
-          git config --local commit.gpgsign true
-          git config --local tag.gpgsign true
-        env:
-          GITHUB_USER: ${{ vars.CI_USER }}
-          GITHUB_EMAIL: ${{ vars.CI_EMAIL }}
-      - name: Determine version & tag
-        id: next_version
-        run: |
-          version="$FORCED_VERSION"
-          if [ -z "$version" ]; then
-            version="$(./gradlew :properties --property=version -q | grep -Po '(?<=version: ).*')"
-          fi
-          echo version="$version" >> "$GITHUB_OUTPUT"
-          echo tag="v$version" >> "$GITHUB_OUTPUT"
-        env:
-          FORCED_VERSION: ${{ inputs.version }}
-      - name: Check tag existence
-        run: |
-          if git rev-parse "${{ steps.next_version.outputs.tag }}" >/dev/null 2>&1; then
-            echo ::error::Tag ${{ steps.next_version.outputs.tag }} already exists!
-            exit 1
-          fi
-          exit 0
-      - name: Parse SemVer
-        id: semver
-        uses: Jaronline/actions/semver@main
-        with:
-          version: ${{ steps.next_version.outputs.version }}
-      - name: Check Prerelease
-        id: prerelease
-        run: |
-          echo is_prerelease="${{ (steps.semver.outputs.major == '0' || steps.semver.outputs.prerelease != '') && 'true' || 'false' }}" >> "$GITHUB_OUTPUT"
-      - name: Patch changelog
-        run: |
-          ./gradlew :patchChangelog -Pversion=${{ steps.next_version.outputs.version }}
-      - name: Check changes in CHANGELOG.md
-        run: |
-          if git diff --exit-code CHANGELOG.md >/dev/null 2>&1; then
-            echo ::error::No changes found for release ${{ steps.next_version.outputs.version }}!
-            exit 1
-          fi
-          exit 0
-      - name: Update README
-        run: |
-          ./gradlew :updateReadme -Pversion=${{ steps.next_version.outputs.version }}
-      - name: Commit release files
-        run: |
-          git add CHANGELOG.md README.md
-          git commit -m "chore: release ${{ steps.next_version.outputs.tag }}"
-          git pull --rebase origin main
-          git push origin main
-      - name: Create tag
-        run: |
-          git tag -s -m "${{ steps.next_version.outputs.tag }}" ${{ steps.next_version.outputs.tag }}
-          git push --tags origin
+    uses: Jaronline/.github/.github/workflows/reusable-gradle-changelog-tag.yml@main
+    with:
+      java-version: ${{ vars.JAVA_VERSION || 25 }}
+      java-distribution: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
+      version: ${{ inputs.version }}
+      update-readme: true
+    secrets:
+      GITHUB_USER: ${{ vars.CI_USER }}
+      GITHUB_EMAIL: ${{ vars.CI_EMAIL }}
+      SSH_AUTH_KEY: ${{ secrets.CI_SSH_AUTH_KEY }}
+      SSH_SIGNING_KEY: ${{ secrets.CI_SSH_SIGNING_KEY }}
 
   release:
     needs: changelog-and-tag
