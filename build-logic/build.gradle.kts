@@ -21,6 +21,10 @@ dependencies {
 	implementation(libs.jaronline.build.logic)
 }
 
+dependencyLocking {
+	lockAllConfigurations()
+}
+
 gradlePlugin {
 	plugins {
 		register("buildProperties") {
