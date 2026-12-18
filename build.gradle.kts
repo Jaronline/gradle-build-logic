@@ -193,8 +193,16 @@ spotless {
 	kotlin {
 		target("*/src/*/kotlin/dev/jaronline/**/*.kt")
 		baseJaronlineRules()
-		forbidRegex("illegalKotlinInternalImport", """^\s*import\s+kotlin\.internal""", "Illegal import 'kotlin.internal'")
-		forbidRegex("illegalGradleInternalImport", """^\s*import\s+org\.gradle\.internal""", "Illegal import 'org.gradle.internal'")
+		forbidRegex(
+			"illegalKotlinInternalImport",
+			"""^\s*import\s+kotlin\.internal""",
+			"Illegal import 'kotlin.internal'",
+		)
+		forbidRegex(
+			"illegalGradleInternalImport",
+			"""^\s*import\s+org\.gradle\.internal""",
+			"Illegal import 'org.gradle.internal'",
+		)
 	}
 
 	format("kotlinMain", KotlinExtension::class.java) {
@@ -270,6 +278,10 @@ afterEvaluate {
 }
 
 allprojects {
+	dependencyLocking {
+		lockAllConfigurations()
+	}
+
 	tasks.withType<Jar>().configureEach {
 		versionedJaronlineManifest()
 	}
