@@ -18,20 +18,7 @@ pluginManagement {
 
 plugins {
 	id("org.gradle.toolchains.foojay-resolver-convention") version ("1.0.0")
-}
-
-runCatching {
-	logger.info("Configuring git hooks")
-
-	providers
-		.exec {
-			commandLine("git", "config", "--local", "core.hooksPath", ".githooks")
-		}.result
-		.get()
-
-	logger.info("Git hooks configured")
-}.onFailure {
-	logger.error("Could not auto-configure Git hooks: ${it.message}")
+	id("dev.jaronline.git-hooks") version ("0.1.0")
 }
 
 rootProject.name = "gradle-build-logic"
